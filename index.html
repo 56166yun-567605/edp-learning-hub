@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDP 英語學習中心｜SRS 間隔重複 × 限時互動測驗</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #2b6cb0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header .sub { font-size: 0.85rem; opacity: 0.85; }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #fff;
+      color: var(--primary);
+    }
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.08s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge-high { background: #fef3c7; color: #b45309; }
+    .lesson-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-row:last-child { border-bottom: none; }
+    /* SRS Flashcard */
+    .flashcard {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-front { font-size: 1.3rem; font-weight: 700; color: #0f172a; margin: 14px 0; }
+    .fc-hint {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: #92400e;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .fc-back {
+      border-top: 2px dashed var(--border);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+    .fc-answer { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .rating-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    @media (max-width: 600px) {
+      .rating-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* Timed Quiz */
+    .quiz-sticky-bar {
+      position: sticky;
+      top: 86px;
+      z-index: 20;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .timer {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .timer.urgent { color: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .q-block {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; font-size: 1.02rem; }
+    .choice-label {
+      display: block;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .choice-label:hover { border-color: var(--accent); background: #f0f9ff; }
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    textarea.text-input { min-height: 76px; resize: vertical; }
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .t-line {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .t-line:hover { background: #f8fafc; }
+    .t-line.active-line {
+      background: #fef2f2;
+      border-left: 4px solid var(--danger);
+    }
+    .speak-icon {
+      display: none;
+      color: var(--danger);
+      margin-right: 6px;
+      font-weight: 800;
+    }
+    .t-line.active-line .speak-icon {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>EDP 英語學習中心</h1>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.2）</div>
+    </div>
+    <nav>
+      <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
+      <button class="tab-btn" onclick="switchTab('study')">精讀與標記</button>
+      <button class="tab-btn" onclick="switchTab('srs')">SRS 複習 <span id="nav-due-badge" class="badge">0</span></button>
+      <button class="tab-btn" onclick="switchTab('quiz')">限時互動測驗</button>
+      <button class="tab-btn" onclick="switchTab('audio')">分段語音跟讀</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Dashboard -->
+    <section id="panel-dashboard" class="panel active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-lessons">0</div>
+          <div class="stat-label">已收錄課程</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-due">0</div>
+          <div class="stat-label">今日到期卡片</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-total-cards">0</div>
+          <div class="stat-label">總記憶卡片數</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-mastered">0</div>
+          <div class="stat-label">已進入長期記憶</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">每日微習慣：先清空到期卡片，再做測驗或聽新課</h2>
+          <div style="color:var(--muted); font-size:0.92rem;">資料自動儲存於瀏覽器，也可隨時匯出進度 JSON 跨裝置同步。</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startSRS('all')">開始今日 SRS 複習</button>
+          <button class="btn btn-outline" onclick="exportProgress()">匯出進度</button>
+          <label class="btn btn-outline" style="margin:0;">
+            匯入進度 <input type="file" accept=".json" style="display:none" onchange="importProgress(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Cloud Sync Card (GitHub Gist) -->
+      <div class="card" id="cloud-sync-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <strong>☁ 跨裝置雲端同步（GitHub Gist）</strong>
+            <span id="sync-status-badge" class="badge" style="margin-left:8px;">未設定</span>
+            <div id="sync-status-detail" style="color:var(--muted); font-size:0.86rem; margin-top:2px;">
+              設定後，手機與電腦打開網頁會自動同步 SRS 複習進度與不熟標記。
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="pullFromGist(true)">立即拉取</button>
+            <button class="btn btn-outline" onclick="pushToGist(true)">立即上傳</button>
+            <button class="btn btn-primary" onclick="toggleSyncConfig()">設定同步</button>
+          </div>
+        </div>
+        <div id="sync-config-panel" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <div style="display:grid; gap:10px; max-width:620px;">
+            <div>
+              <label style="font-weight:600; font-size:0.9rem;">GitHub Personal Access Token（僅需勾選 <code>gist</code> 權限）：</label>
+              <input type="password" id="gist-token-input" class="text-input" placeholder="ghp_xxxxxxxxxxxx 或 github_pat_xxxx" />
+            </div>
+            <div>
+              <label style="font-weight:600; font-size:0.9rem;">Gist ID（首次使用可留空，系統將自動為你建立私人 Gist）：</label>
+              <input type="text" id="gist-id-input" class="text-input" placeholder="例如：a1b2c3d4e5f6...（另一台裝置貼上同一個 ID）" />
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.92rem;">
+              <input type="checkbox" id="gist-autosync-chk" checked /> 每次刷卡或標記不熟後自動上傳雲端
+            </label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-success" onclick="saveAndConnectGist()">儲存並測試連線</button>
+              <button class="btn btn-outline" onclick="clearGistConfig()">清除本機設定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">課程列表</h3>
+        <div id="lesson-list"></div>
+      </div>
+    </section>
+
+    <!-- 1.5 Study & Bookmark (Notes + Transcript + Audio) -->
+    <section id="panel-study" class="panel">
+      <div class="card" style="position:sticky; top:86px; z-index:20; border:2px solid var(--accent);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>課程：</strong>
+            <select id="study-lesson-select" onchange="renderStudyView()"></select>
+            <button class="btn btn-primary" id="btn-view-notes" onclick="setStudySubMode('notes')">讀書筆記（標記不熟）</button>
+            <button class="btn btn-outline" id="btn-view-trans" onclick="setStudySubMode('transcript')">中英對照逐字稿</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="setStudyRate(0.85)">0.85x</button>
+            <button class="btn btn-outline" onclick="setStudyRate(1.0)">1.0x</button>
+            <button class="btn btn-outline" onclick="setStudyRate(1.2)">1.2x</button>
+            <button class="btn btn-warn" onclick="copyUnfamiliarForAI()">匯出不熟標記 (<span id="unfamiliar-count">0</span>)</button>
+          </div>
+        </div>
+        <audio id="study-audio-player" controls style="width:100%;"></audio>
+        <div id="study-toast" style="color:var(--success); font-size:0.9rem; font-weight:600; margin-top:4px;"></div>
+      </div>
+
+      <div id="study-content-area"></div>
+    </section>
+
+    <!-- 2. SRS Reviewer -->
+    <section id="panel-srs" class="panel">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong>複習範圍：</strong>
+          <select id="srs-lesson-filter" onchange="startSRS(this.value)">
+            <option value="all">全部到期卡片</option>
+          </select>
+        </div>
+        <div id="srs-progress-text" style="color:var(--muted); font-weight:600;"></div>
+      </div>
+
+      <div id="srs-stage" class="card flashcard"></div>
+    </section>
+
+    <!-- 3. Timed Quiz -->
+    <section id="panel-quiz" class="panel">
+      <div class="card" id="quiz-setup-card">
+        <h2 style="margin-top:0;">限時互動測驗模式</h2>
+        <p style="color:var(--muted);">
+          點選「開始測驗」後將立即啟動倒數計時（預設 15 分鐘），時間到自動交卷。作答完成後可下載作答紀錄或一鍵複製，交由 AI 直接評分並將錯題加入 SRS 複習庫。
+        </p>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <select id="quiz-lesson-select"></select>
+          <button class="btn btn-primary" onclick="startQuiz()">開始限時測驗</button>
+        </div>
+      </div>
+
+      <div id="quiz-active-area" style="display:none;">
+        <div class="quiz-sticky-bar">
+          <div>
+            <strong id="quiz-active-title"></strong>
+            <span id="quiz-answered-count" style="margin-left:10px; color:var(--muted); font-size:0.9rem;"></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="timer" id="quiz-timer">15:00</div>
+            <button class="btn btn-success" onclick="submitQuiz(false)">交卷</button>
+          </div>
+        </div>
+        <div id="quiz-questions-container"></div>
+      </div>
+
+      <div id="quiz-result-area" class="card" style="display:none;"></div>
+    </section>
+
+    <!-- 4. Audio Shadowing -->
+    <section id="panel-audio" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <strong>選擇課程：</strong>
+            <select id="audio-lesson-select" onchange="renderAudioList()"></select>
+          </div>
+          <div>
+            <strong>播放倍速：</strong>
+            <button class="btn btn-outline" onclick="setAudioRate(0.85)">0.85x</button>
+            <button class="btn btn-outline" onclick="setAudioRate(1.0)">1.0x</button>
+            <button class="btn btn-outline" onclick="setAudioRate(1.2)">1.2x</button>
+          </div>
+        </div>
+        <audio id="main-audio-player" controls style="width:100%; margin-bottom:14px;"></audio>
+        <div id="audio-parts-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/lessons_db.js"></script>
+  <script>
+    const DB = window.EDP_DB || { lessons: [] };
+    const STORAGE_KEY = "edp_srs_state_v1";
+    const UNFAMILIAR_KEY = "edp_unfamiliar_v1";
+    let srsState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let unfamiliarMap = JSON.parse(localStorage.getItem(UNFAMILIAR_KEY) || "{}");
+    let studySubMode = "notes";
+    let hideZhInTranscript = false;
+    let srsQueue = [];
+    let srsIdx = 0;
+    let srsShowBack = false;
+
+    let quizTimerInterval = null;
+    let quizRemainingSec = 900;
+    let quizStartTs = 0;
+    let activeQuizLesson = null;
+
+    function saveSrsState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(srsState));
+      refreshDashboard();
+      scheduleAutoPush();
+    }
+
+    function nowMs() { return Date.now(); }
+
+    function isCardDue(cardId) {
+      const st = srsState[cardId];
+      if (!st) return true;
+      return st.due <= nowMs();
+    }
+
+    function scheduleCard(cardId, quality) {
+      // quality: 1=Again, 2=Hard, 3=Good, 4=Easy
+      const st = srsState[cardId] || { intervalDays: 0, ease: 2.5, reps: 0, lapses: 0 };
+      let intervalDays = st.intervalDays;
+      let ease = st.ease;
+      let reps = st.reps;
+      let lapses = st.lapses;
+
+      if (quality === 1) {
+        reps = 0;
+        lapses += 1;
+        intervalDays = 0;
+        ease = Math.max(1.3, ease - 0.2);
+      } else {
+        reps += 1;
+        if (reps === 1) intervalDays = quality === 4 ? 4 : 1;
+        else if (reps === 2) intervalDays = quality === 4 ? 7 : 3;
+        else {
+          const mult = quality === 2 ? 1.2 : quality === 4 ? ease * 1.3 : ease;
+          intervalDays = Math.max(1, Math.round(intervalDays * mult));
+        }
+        if (quality === 2) ease = Math.max(1.3, ease - 0.15);
+        if (quality === 4) ease = ease + 0.15;
+      }
+
+      const due = quality === 1 ? nowMs() + 60 * 1000 : nowMs() + intervalDays * 86400 * 1000;
+      srsState[cardId] = { intervalDays, ease, reps, lapses, due, lastReview: nowMs() };
+      saveSrsState();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        const keys = ["dashboard", "study", "srs", "quiz", "audio"];
+        b.classList.toggle("active", keys[i] === tab);
+      });
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + tab).classList.add("active");
+      if (tab === "study") renderStudyView();
+      if (tab === "srs" && srsQueue.length === 0) startSRS("all");
+    }
+
+    function refreshDashboard() {
+      const lessons = DB.lessons || [];
+      let totalCards = 0, dueCards = 0, mastered = 0;
+      lessons.forEach(l => {
+        (l.cards || []).forEach(c => {
+          totalCards++;
+          if (isCardDue(c.id)) dueCards++;
+          if ((srsState[c.id]?.intervalDays || 0) >= 14) mastered++;
+        });
+      });
+      document.getElementById("stat-lessons").textContent = lessons.length;
+      document.getElementById("stat-due").textContent = dueCards;
+      document.getElementById("nav-due-badge").textContent = dueCards;
+      document.getElementById("stat-total-cards").textContent = totalCards;
+      document.getElementById("stat-mastered").textContent = mastered;
+
+      const listEl = document.getElementById("lesson-list");
+      if (!lessons.length) {
+        listEl.innerHTML = "<p style='color:var(--muted)'>目前尚未匯入課程資料，請先執行整理腳本。</p>";
+        return;
+      }
+      listEl.innerHTML = lessons.map(l => {
+        const cCount = (l.cards || []).length;
+        const lDue = (l.cards || []).filter(c => isCardDue(c.id)).length;
+        const hasQuiz = l.quiz && l.quiz.sections && l.quiz.sections.length > 0;
+        return `
+          <div class="lesson-row">
+            <div>
+              <strong>第 ${String(l.lesson_num).padStart(2, "0")} 課：${l.title}</strong>
+              <div style="font-size:0.86rem; color:var(--muted);">
+                卡片 ${cCount} 張（待複習 ${lDue} 張）${hasQuiz ? " · 含 100 分限時測驗" : ""}
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="jumpToStudy('${l.id}')">精讀與標記</button>
+              <button class="btn btn-outline" onclick="switchTab('srs'); startSRS('${l.id}')">複習本課</button>
+              ${hasQuiz ? `<button class="btn btn-primary" onclick="jumpToQuiz('${l.id}')">限時測驗</button>` : ""}
+              <button class="btn btn-outline" onclick="jumpToAudio('${l.id}')">語音跟讀</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function populateSelectors() {
+      const lessons = DB.lessons || [];
+      const studySel = document.getElementById("study-lesson-select");
+      const srsFilter = document.getElementById("srs-lesson-filter");
+      const quizSel = document.getElementById("quiz-lesson-select");
+      const audioSel = document.getElementById("audio-lesson-select");
+
+      const optsHtml = lessons.map(l => `<option value="${l.id}">第 ${String(l.lesson_num).padStart(2, "0")} 課 ${l.title}</option>`).join("");
+      studySel.innerHTML = optsHtml;
+      srsFilter.innerHTML = `<option value="all">全部到期卡片</option>` + optsHtml;
+      quizSel.innerHTML = lessons.filter(l => l.quiz && l.quiz.sections?.length)
+        .map(l => `<option value="${l.id}">第 ${String(l.lesson_num).padStart(2, "0")} 課 ${l.title}</option>`).join("");
+      audioSel.innerHTML = optsHtml;
+    }
+
+    // Study & Bookmark logic
+    function jumpToStudy(lessonId) {
+      switchTab("study");
+      document.getElementById("study-lesson-select").value = lessonId;
+      renderStudyView();
+    }
+
+    function setStudySubMode(mode) {
+      studySubMode = mode;
+      document.getElementById("btn-view-notes").className = mode === "notes" ? "btn btn-primary" : "btn btn-outline";
+      document.getElementById("btn-view-trans").className = mode === "transcript" ? "btn btn-primary" : "btn btn-outline";
+      renderStudyView();
+    }
+
+    function setStudyRate(rate) {
+      document.getElementById("study-audio-player").playbackRate = rate;
+    }
+
+    let activeStudySectionIdx = -1;
+    let activeStudyLineIdx = -1;
+
+    function getSectionLineTimings(sec, duration) {
+      if (!sec || !sec.lines?.length || !duration || isNaN(duration)) return [];
+      const hasExplicit = sec.lines.every(ln => typeof ln.start === "number");
+      if (hasExplicit) {
+        return sec.lines.map((ln, i) => ({
+          start: ln.start,
+          end: typeof ln.end === "number" ? ln.end : (sec.lines[i + 1]?.start ?? duration)
+        }));
+      }
+      const weights = sec.lines.map(ln => (ln.en || "").length + 12);
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      let acc = 0;
+      return weights.map(w => {
+        const start = (acc / total) * duration;
+        acc += w;
+        const end = (acc / total) * duration;
+        return { start, end };
+      });
+    }
+
+    function playStudyAudio(src, sIdx = -1) {
+      const p = document.getElementById("study-audio-player");
+      activeStudySectionIdx = sIdx;
+      activeStudyLineIdx = -1;
+      p.src = src;
+      p.play();
+      updateStudyActiveLineUI();
+    }
+
+    function jumpToTranscriptLine(sIdx, lIdx) {
+      const lessonId = document.getElementById("study-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      const sec = lesson?.transcript?.[sIdx];
+      if (!sec || !sec.audio_file) return;
+      const p = document.getElementById("study-audio-player");
+      const needLoad = activeStudySectionIdx !== sIdx || !p.src;
+      activeStudySectionIdx = sIdx;
+
+      const seekAndPlay = () => {
+        const timings = getSectionLineTimings(sec, p.duration);
+        if (timings[lIdx]) p.currentTime = timings[lIdx].start;
+        p.play();
+        activeStudyLineIdx = lIdx;
+        updateStudyActiveLineUI();
+      };
+
+      if (needLoad) {
+        p.src = sec.audio_file;
+        p.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      } else {
+        seekAndPlay();
+      }
+    }
+
+    function updateStudyActiveLineUI() {
+      document.querySelectorAll(".t-line.active-line").forEach(el => el.classList.remove("active-line"));
+      if (activeStudySectionIdx >= 0 && activeStudyLineIdx >= 0) {
+        const el = document.getElementById(`tline_${activeStudySectionIdx}_${activeStudyLineIdx}`);
+        if (el) el.classList.add("active-line");
+      }
+    }
+
+    document.getElementById("study-audio-player").addEventListener("timeupdate", () => {
+      if (activeStudySectionIdx < 0 || studySubMode !== "transcript") return;
+      const p = document.getElementById("study-audio-player");
+      if (!p.duration || isNaN(p.duration)) return;
+      const lessonId = document.getElementById("study-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      const sec = lesson?.transcript?.[activeStudySectionIdx];
+      if (!sec) return;
+      const timings = getSectionLineTimings(sec, p.duration);
+      const idx = timings.findIndex(t => p.currentTime >= t.start && p.currentTime < t.end);
+      if (idx !== -1 && idx !== activeStudyLineIdx) {
+        activeStudyLineIdx = idx;
+        updateStudyActiveLineUI();
+      }
+    });
+
+    function toggleUnfamiliarById(lessonId, kind, itemId) {
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      if (!lesson || !lesson.notes) return;
+      let title = "", body = "", cardId = "";
+      if (kind === "phrase") {
+        const p = (lesson.notes.phrases || []).find(x => x.id === itemId);
+        if (!p) return;
+        title = p.title;
+        body = p.body;
+        cardId = p.card_id || "";
+      } else {
+        const v = (lesson.notes.vocab || []).find(x => x.id === itemId);
+        if (!v) return;
+        title = v.term;
+        body = `${v.meaning} ${v.example || ""}`.trim();
+      }
+      toggleUnfamiliar(itemId, lessonId, title, body, cardId);
+    }
+
+    function toggleUnfamiliar(itemId, lessonId, title, body, cardId) {
+      if (unfamiliarMap[itemId]) {
+        delete unfamiliarMap[itemId];
+      } else {
+        unfamiliarMap[itemId] = { itemId, lessonId, title, body, cardId: cardId || "", markedAt: new Date().toISOString() };
+        // 若有對應 SRS 卡片，立即重設為到期以提升出現頻率
+        const targetCardId = cardId || `auto_${itemId}`;
+        srsState[targetCardId] = { intervalDays: 0, ease: 2.2, reps: 0, lapses: 1, due: nowMs() };
+        saveSrsState();
+      }
+      localStorage.setItem(UNFAMILIAR_KEY, JSON.stringify(unfamiliarMap));
+      updateUnfamiliarCount();
+      renderStudyView();
+      scheduleAutoPush();
+    }
+
+    function updateUnfamiliarCount() {
+      const el = document.getElementById("unfamiliar-count");
+      if (el) el.textContent = Object.keys(unfamiliarMap).length;
+    }
+
+    function copyUnfamiliarForAI() {
+      const items = Object.values(unfamiliarMap);
+      if (!items.length) {
+        alert("目前尚未標記任何不熟的片語或單字喔！");
+        return;
+      }
+      const prompt = "以下是我精讀筆記時標記「不熟、需提高出現頻率」的片語與單字，請幫我寫入高優先級 SRS 卡片（並更新 Anki .apkg 與本機資料庫）：\n\n```json\n" +
+        JSON.stringify(items, null, 2) + "\n```";
+      navigator.clipboard.writeText(prompt).then(() => {
+        document.getElementById("study-toast").textContent = "已複製不熟標記清單！貼給 AI 即可同步更新 Anki 與高頻卡片。";
+      });
+    }
+
+    function renderStudyView() {
+      updateUnfamiliarCount();
+      const lessonId = document.getElementById("study-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      const area = document.getElementById("study-content-area");
+      if (!lesson) { area.innerHTML = ""; return; }
+
+      if (studySubMode === "transcript") {
+        const secs = lesson.transcript || [];
+        if (!secs.length) {
+          area.innerHTML = "<div class='card'>本課尚未匯入逐字稿資料。</div>";
+          return;
+        }
+        area.innerHTML = `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <strong>中英對照逐字稿（點擊段落播放可邊聽邊對照）</strong>
+            <button class="btn btn-outline" onclick="hideZhInTranscript=!hideZhInTranscript; renderStudyView();">
+              ${hideZhInTranscript ? "顯示中文翻譯" : "隱藏中文（純英盲讀）"}
+            </button>
+          </div>
+          ${secs.map((s, sIdx) => `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <h3 style="margin:0; color:var(--primary);">${s.title}</h3>
+                ${s.audio_file ? `<button class="btn btn-primary" onclick="playStudyAudio('${s.audio_file.replace(/'/g, "\\'")}', ${sIdx})">▶ 播放本段語音</button>` : ""}
+              </div>
+              ${s.lines.map((ln, lIdx) => `
+                <div class="t-line" id="tline_${sIdx}_${lIdx}" onclick="jumpToTranscriptLine(${sIdx}, ${lIdx})" title="點擊跳轉到此句播放">
+                  <div><span class="speak-icon">🔊</span><strong style="color:var(--accent);">${ln.speaker}:</strong> ${ln.en}</div>
+                  ${!hideZhInTranscript ? `<div style="color:var(--muted); font-size:0.93rem; margin-top:3px;">${ln.zh}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        `;
+      } else {
+        const n = lesson.notes || {};
+        if (!n.phrases?.length && !n.vocab?.length) {
+          area.innerHTML = "<div class='card'>本課尚未匯入讀書筆記資料。</div>";
+          return;
+        }
+        area.innerHTML = `
+          ${n.summary ? `<div class="card"><h3 style="margin-top:0;">一、本集主題摘要</h3><p style="margin-bottom:0;">${n.summary}</p></div>` : ""}
+          <div class="card">
+            <h3 style="margin-top:0;">二、核心片語與慣用語（標記不熟將自動置頂 SRS 複習）</h3>
+            ${(n.phrases || []).map(p => {
+              const marked = !!unfamiliarMap[p.id];
+              return `
+                <div style="padding:12px; border:1px solid ${marked ? '#f59e0b' : 'var(--border)'}; background:${marked ? '#fffbeb' : '#fff'}; border-radius:10px; margin-bottom:10px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem; color:var(--primary);">${p.title}</strong>
+                    <button class="btn ${marked ? 'btn-warn' : 'btn-outline'}" onclick="toggleUnfamiliarById('${lesson.id}', 'phrase', '${p.id}')">
+                      ${marked ? "★ 已標記不熟（高頻）" : "☆ 標記不熟"}
+                    </button>
+                  </div>
+                  <div style="white-space:pre-line; margin-top:6px; font-size:0.94rem;">${p.body}</div>
+                </div>`;
+            }).join("")}
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">三、基礎單字整理</h3>
+            ${(n.vocab || []).map(v => {
+              const marked = !!unfamiliarMap[v.id];
+              return `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+                  <div style="flex:1; min-width:240px;">
+                    <strong>${v.term}</strong> <span class="badge">${v.pos}</span> ${v.meaning}
+                    ${v.example ? `<div style="color:var(--muted); font-size:0.88rem; margin-top:2px;">${v.example}</div>` : ""}
+                  </div>
+                  <button class="btn ${marked ? 'btn-warn' : 'btn-outline'}" onclick="toggleUnfamiliarById('${lesson.id}', 'vocab', '${v.id}')">
+                    ${marked ? "★ 不熟" : "☆ 標記"}
+                  </button>
+                </div>`;
+            }).join("")}
+          </div>
+          ${(n.patterns?.length || n.tips?.length) ? `
+            <div class="card">
+              <h3 style="margin-top:0;">四、口說句型與發音避坑提示</h3>
+              ${[...(n.patterns || []), ...(n.tips || [])].map(t => `
+                <div style="padding:10px 12px; background:#f8fafc; border-left:4px solid var(--accent); border-radius:6px; margin-bottom:10px;">
+                  <strong>${t.title}</strong>
+                  <div style="white-space:pre-line; margin-top:4px; font-size:0.94rem;">${t.body}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        `;
+      }
+    }
+
+    function startSRS(lessonFilter) {
+      document.getElementById("srs-lesson-filter").value = lessonFilter;
+      const lessons = DB.lessons || [];
+      const cards = [];
+      const markedCardIds = new Set(Object.values(unfamiliarMap).map(u => u.cardId).filter(Boolean));
+      lessons.forEach(l => {
+        if (lessonFilter !== "all" && l.id !== lessonFilter) return;
+        const lessonTitle = `第 ${String(l.lesson_num).padStart(2, "0")} 課 ${l.title}`;
+        (l.cards || []).forEach(c => {
+          const isMarked = markedCardIds.has(c.id);
+          if (isCardDue(c.id) || isMarked) {
+            cards.push({ ...c, priority: (c.priority === "high" || isMarked) ? "high" : "normal", lessonTitle });
+          }
+        });
+        // 針對在筆記中標記但尚未建立對應 cardId 的單字/片語，自動動態生成臨時高頻卡
+        Object.values(unfamiliarMap).forEach(u => {
+          if (u.lessonId === l.id && !u.cardId) {
+            const autoId = `auto_${u.itemId}`;
+            if (isCardDue(autoId)) {
+              cards.push({
+                id: autoId,
+                type: "mistake",
+                priority: "high",
+                front: `【筆記標記不熟】請回想以下表達的意思與用法：\n${u.title}`,
+                hint: "來自你的筆記不熟標記",
+                back: u.body,
+                lessonTitle
+              });
+            }
+          }
+        });
+      });
+      // 高優先級（錯題補強／筆記標記不熟）排在最前面
+      cards.sort((a, b) => (b.priority === "high" ? 1 : 0) - (a.priority === "high" ? 1 : 0));
+      srsQueue = cards;
+      srsIdx = 0;
+      srsShowBack = false;
+      renderSRSCard();
+    }
+
+    function renderSRSCard() {
+      const stage = document.getElementById("srs-stage");
+      const prog = document.getElementById("srs-progress-text");
+      if (srsIdx >= srsQueue.length) {
+        prog.textContent = "今日已完成！";
+        stage.innerHTML = `
+          <div style="text-align:center; padding:30px 10px;">
+            <h2 style="color:var(--success); margin-top:0;">太棒了！目前沒有到期卡片</h2>
+            <p style="color:var(--muted);">你可以切換到「限時互動測驗」檢測吸收程度，或到「分段語音跟讀」練習 Shadowing。</p>
+            <button class="btn btn-outline" onclick="switchTab('dashboard')">回到總覽</button>
+          </div>`;
+        return;
+      }
+      const c = srsQueue[srsIdx];
+      prog.textContent = `剩餘 ${srsQueue.length - srsIdx} 張（第 ${srsIdx + 1} / ${srsQueue.length}）`;
+      const typeNames = { cloze: "語境挖空", native: "口說避坑", audio: "聽力盲點", mistake: "錯題補強" };
+      stage.innerHTML = `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="color:var(--muted); font-size:0.9rem;">${c.lessonTitle}</span>
+            <span>
+              <span class="badge ${c.priority === 'high' ? 'badge-high' : ''}">
+                ${c.priority === 'high' ? '★ ' : ''}${typeNames[c.type] || c.type}
+              </span>
+            </span>
+          </div>
+          <div class="fc-front">${c.front}</div>
+          ${c.hint ? `<div class="fc-hint">提示：${c.hint}</div>` : ""}
+          ${c.audio_file ? `<audio controls src="${c.audio_file}" style="width:100%; margin:8px 0;"></audio>` : ""}
+        </div>
+        ${!srsShowBack ? `
+          <div style="margin-top:20px;">
+            <button class="btn btn-primary" style="width:100%;" onclick="srsShowBack=true; renderSRSCard();">顯示答案 (Space)</button>
+          </div>
+        ` : `
+          <div class="fc-back">
+            <div class="fc-answer">${c.back}</div>
+            ${c.ipa ? `<div style="color:var(--muted); margin:4px 0 10px;">${c.ipa}</div>` : ""}
+            ${c.example ? `<div><strong>例句：</strong>${c.example}</div>` : ""}
+            ${c.example_zh ? `<div style="color:var(--muted);">${c.example_zh}</div>` : ""}
+            <div class="rating-bar">
+              <button class="btn btn-danger" onclick="rateCard(1)">1. 忘記 (重來)</button>
+              <button class="btn btn-warn" onclick="rateCard(2)">2. 困難</button>
+              <button class="btn btn-primary" onclick="rateCard(3)">3. 記得</button>
+              <button class="btn btn-success" onclick="rateCard(4)">4. 超熟</button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function rateCard(q) {
+      const c = srsQueue[srsIdx];
+      scheduleCard(c.id, q);
+      if (q === 1) {
+        srsQueue.push(c); // 忘記的卡片放回隊列尾端重來
+      }
+      srsIdx++;
+      srsShowBack = false;
+      renderSRSCard();
+    }
+
+    // Quiz logic
+    function jumpToQuiz(lessonId) {
+      switchTab("quiz");
+      document.getElementById("quiz-lesson-select").value = lessonId;
+    }
+
+    function startQuiz() {
+      const lessonId = document.getElementById("quiz-lesson-select").value;
+      activeQuizLesson = (DB.lessons || []).find(l => l.id === lessonId);
+      if (!activeQuizLesson || !activeQuizLesson.quiz) return;
+
+      document.getElementById("quiz-setup-card").style.display = "none";
+      document.getElementById("quiz-result-area").style.display = "none";
+      document.getElementById("quiz-active-area").style.display = "block";
+      document.getElementById("quiz-active-title").textContent =
+        `第 ${String(activeQuizLesson.lesson_num).padStart(2, "0")} 課：${activeQuizLesson.title}`;
+
+      const container = document.getElementById("quiz-questions-container");
+      container.innerHTML = activeQuizLesson.quiz.sections.map(sec => `
+        <div class="card">
+          <h3 style="margin-top:0; color:var(--primary);">${sec.title}</h3>
+          ${sec.questions.map((q, idx) => `
+            <div class="q-block" data-qid="${q.id}">
+              <div class="q-title">${q.id.toUpperCase()}. (${q.points}分) ${q.prompt}</div>
+              ${q.type === "mcq" ? q.choices.map((ch, ci) => {
+                const letter = ["A", "B", "C", "D"][ci] || ch[0];
+                return `
+                  <label class="choice-label">
+                    <input type="radio" name="ans_${q.id}" value="${letter}" onchange="updateAnsweredCount()" />
+                    ${ch}
+                  </label>`;
+              }).join("") : `
+                <textarea class="text-input" id="ans_${q.id}" placeholder="請直接輸入英文答案..." oninput="updateAnsweredCount()"></textarea>
+              `}
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      quizRemainingSec = activeQuizLesson.quiz.time_limit_sec || 900;
+      quizStartTs = Date.now();
+      updateTimerDisplay();
+      updateAnsweredCount();
+      clearInterval(quizTimerInterval);
+      quizTimerInterval = setInterval(() => {
+        quizRemainingSec--;
+        updateTimerDisplay();
+        if (quizRemainingSec <= 0) {
+          clearInterval(quizTimerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("quiz-timer");
+      const m = Math.floor(Math.max(0, quizRemainingSec) / 60);
+      const s = Math.max(0, quizRemainingSec) % 60;
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.classList.toggle("urgent", quizRemainingSec <= 120);
+    }
+
+    function updateAnsweredCount() {
+      if (!activeQuizLesson) return;
+      let total = 0, filled = 0;
+      activeQuizLesson.quiz.sections.forEach(sec => {
+        sec.questions.forEach(q => {
+          total++;
+          if (q.type === "mcq") {
+            if (document.querySelector(`input[name="ans_${q.id}"]:checked`)) filled++;
+          } else {
+            const v = document.getElementById(`ans_${q.id}`)?.value.trim();
+            if (v) filled++;
+          }
+        });
+      });
+      document.getElementById("quiz-answered-count").textContent = `已作答 ${filled} / ${total} 題`;
+    }
+
+    function submitQuiz(isTimeout) {
+      clearInterval(quizTimerInterval);
+      const elapsedSec = Math.round((Date.now() - quizStartTs) / 1000);
+      let mcqEarned = 0, mcqTotal = 0;
+      const answers = [];
+
+      activeQuizLesson.quiz.sections.forEach(sec => {
+        sec.questions.forEach(q => {
+          let userAns = "";
+          if (q.type === "mcq") {
+            userAns = document.querySelector(`input[name="ans_${q.id}"]:checked`)?.value || "";
+            mcqTotal += q.points;
+            if (userAns.toUpperCase() === (q.answer || "").toUpperCase()) mcqEarned += q.points;
+          } else {
+            userAns = document.getElementById(`ans_${q.id}`)?.value.trim() || "";
+          }
+          answers.push({
+            id: q.id,
+            section: sec.title,
+            type: q.type,
+            points: q.points,
+            prompt: q.prompt,
+            user_answer: userAns,
+            reference_answer: q.answer,
+            explanation: q.explanation || ""
+          });
+        });
+      });
+
+      const submission = {
+        lesson_id: activeQuizLesson.id,
+        lesson_title: activeQuizLesson.title,
+        submitted_at: new Date().toISOString(),
+        timeout_auto_submitted: isTimeout,
+        elapsed_seconds: elapsedSec,
+        objective_mcq_score: `${mcqEarned}/${mcqTotal}`,
+        answers
+      };
+
+      const jsonStr = JSON.stringify(submission, null, 2);
+      window._lastSubmissionJson = jsonStr;
+      window._lastSubmissionName = `${activeQuizLesson.id}_作答紀錄_${new Date().toISOString().slice(0,10)}.json`;
+
+      document.getElementById("quiz-active-area").style.display = "none";
+      const resArea = document.getElementById("quiz-result-area");
+      resArea.style.display = "block";
+      resArea.innerHTML = `
+        <h2 style="margin-top:0; color:${isTimeout ? 'var(--danger)' : 'var(--success)'};">
+          ${isTimeout ? "時間到！系統已自動交卷" : "已成功交卷！"}
+        </h2>
+        <p>作答耗時：<strong>${Math.floor(elapsedSec / 60)} 分 ${elapsedSec % 60} 秒</strong> ｜ 選擇題即時得分：<strong>${mcqEarned} / ${mcqTotal} 分</strong>（手寫／翻譯題待 AI 評分）</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin:16px 0;">
+          <button class="btn btn-primary" onclick="copySubmissionForAI()">一鍵複製給 AI 直接評分</button>
+          <button class="btn btn-outline" onclick="downloadSubmission()">下載作答紀錄 (.json)</button>
+          <button class="btn btn-outline" onclick="document.getElementById('quiz-setup-card').style.display='block'; document.getElementById('quiz-result-area').style.display='none';">返回測驗選單</button>
+        </div>
+        <div id="copy-toast" style="color:var(--success); font-weight:600;"></div>
+        <pre style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:280px; font-size:0.85rem;">${jsonStr.replace(/</g, "&lt;")}</pre>
+      `;
+    }
+
+    function copySubmissionForAI() {
+      const prompt = "請幫我批改這份 EDP 限時測驗作答紀錄（滿分 100 分），給予逐題評分與改進建議，並將我的錯題自動加入 SRS 補強卡與 Anki 卡組：\n\n```json\n" + window._lastSubmissionJson + "\n```";
+      navigator.clipboard.writeText(prompt).then(() => {
+        document.getElementById("copy-toast").textContent = "已複製！請直接貼到對話框傳送給 AI 進行批改。";
+      });
+    }
+
+    function downloadSubmission() {
+      const blob = new Blob([window._lastSubmissionJson], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = window._lastSubmissionName;
+      a.click();
+    }
+
+    // Audio player
+    let currentAudioSrc = "";
+
+    function jumpToAudio(lessonId) {
+      switchTab("audio");
+      document.getElementById("audio-lesson-select").value = lessonId;
+      renderAudioList();
+    }
+
+    function renderAudioList() {
+      const lessonId = document.getElementById("audio-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      const listEl = document.getElementById("audio-parts-list");
+      if (!lesson || !lesson.audio_parts?.length) {
+        listEl.innerHTML = "<p style='color:var(--muted)'>本課尚無分段語音清單。</p>";
+        return;
+      }
+      listEl.innerHTML = lesson.audio_parts.map(p => {
+        const src = `${lesson.audio_dir}/${p.name}`;
+        const isPlaying = src === currentAudioSrc;
+        return `
+          <div class="audio-row">
+            <span style="${isPlaying ? 'color:var(--danger); font-weight:700;' : ''}">${isPlaying ? '▶ ' : ''}${p.name}</span>
+            <button class="btn ${isPlaying ? 'btn-danger' : 'btn-outline'}" onclick="playAudioPart('${src.replace(/'/g, "\\'")}')">
+              ${isPlaying ? '播放中' : '播放'}
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    function playAudioPart(src) {
+      currentAudioSrc = src;
+      const player = document.getElementById("main-audio-player");
+      player.src = src;
+      player.play();
+      renderAudioList();
+    }
+
+    function setAudioRate(rate) {
+      document.getElementById("main-audio-player").playbackRate = rate;
+    }
+
+    // Progress export / import
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(srsState, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `EDP_SRS進度_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importProgress(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          srsState = { ...srsState, ...parsed };
+          saveSrsState();
+          alert("學習進度匯入成功！");
+        } catch {
+          alert("JSON 格式錯誤，匯入失敗。");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Keyboard shortcuts for SRS
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("panel-srs").classList.contains("active")) return;
+      if (srsIdx >= srsQueue.length) return;
+      if (e.code === "Space" && !srsShowBack) {
+        e.preventDefault();
+        srsShowBack = true;
+        renderSRSCard();
+      } else if (srsShowBack && ["Digit1", "Digit2", "Digit3", "Digit4"].includes(e.code)) {
+        rateCard(Number(e.code.replace("Digit", "")));
+      }
+    });
+
+    // GitHub Gist Cloud Sync
+    const GIST_CFG_KEY = "edp_gist_config_v1";
+    const GIST_FILENAME = "edp_learning_sync.json";
+    let gistCfg = JSON.parse(localStorage.getItem(GIST_CFG_KEY) || '{"token":"","gistId":"","autoSync":true}');
+    let autoPushTimer = null;
+
+    function updateSyncStatusUI(badgeText, detailText, isError = false) {
+      const badge = document.getElementById("sync-status-badge");
+      const detail = document.getElementById("sync-status-detail");
+      if (!badge || !detail) return;
+      badge.textContent = badgeText;
+      badge.style.background = isError ? "#fee2e2" : (gistCfg.token && gistCfg.gistId ? "#dcfce7" : "#e0f2fe");
+      badge.style.color = isError ? "#b91c1c" : (gistCfg.token && gistCfg.gistId ? "#15803d" : "#0369a1");
+      if (detailText) detail.textContent = detailText;
+    }
+
+    function toggleSyncConfig() {
+      const panel = document.getElementById("sync-config-panel");
+      const open = panel.style.display === "none";
+      panel.style.display = open ? "block" : "none";
+      if (open) {
+        document.getElementById("gist-token-input").value = gistCfg.token || "";
+        document.getElementById("gist-id-input").value = gistCfg.gistId || "";
+        document.getElementById("gist-autosync-chk").checked = gistCfg.autoSync !== false;
+      }
+    }
+
+    function clearGistConfig() {
+      gistCfg = { token: "", gistId: "", autoSync: true };
+      localStorage.removeItem(GIST_CFG_KEY);
+      document.getElementById("gist-token-input").value = "";
+      document.getElementById("gist-id-input").value = "";
+      updateSyncStatusUI("未設定", "已清除本機同步設定。");
+    }
+
+    async function saveAndConnectGist() {
+      const token = document.getElementById("gist-token-input").value.trim();
+      let gistId = document.getElementById("gist-id-input").value.trim();
+      const autoSync = document.getElementById("gist-autosync-chk").checked;
+      if (!token) { alert("請輸入 GitHub Personal Access Token"); return; }
+
+      gistCfg = { token, gistId, autoSync };
+      updateSyncStatusUI("連線中...", "正在驗證 GitHub Gist...");
+
+      try {
+        if (!gistId) {
+          // 自動建立私人 Gist
+          const payload = {
+            description: "EDP English Learning Hub Sync Data",
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ srsState, unfamiliarMap, updatedAt: new Date().toISOString() }, null, 2)
+              }
+            }
+          };
+          const res = await fetch("https://api.github.com/gists", {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          gistCfg.gistId = data.id;
+          document.getElementById("gist-id-input").value = data.id;
+          localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistCfg));
+          updateSyncStatusUI("已連線", `已自動建立私人 Gist（ID: ${data.id}），請將此 ID 貼到手機端！`);
+        } else {
+          localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistCfg));
+          await pullFromGist(true);
+        }
+      } catch (err) {
+        updateSyncStatusUI("連線失敗", `請檢查 Token 權限（需 gist 權限）或 Gist ID：${err.message}`, true);
+      }
+    }
+
+    function scheduleAutoPush() {
+      if (!gistCfg.token || !gistCfg.gistId || gistCfg.autoSync === false) return;
+      clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => pushToGist(false), 1500);
+    }
+
+    async function pushToGist(manual = false) {
+      if (!gistCfg.token || !gistCfg.gistId) {
+        if (manual) alert("請先點擊「設定同步」填入 Token 與 Gist ID。");
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistCfg.gistId}`, {
+          method: "PATCH",
+          headers: { "Authorization": `Bearer ${gistCfg.token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ srsState, unfamiliarMap, updatedAt: new Date().toISOString() }, null, 2)
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateSyncStatusUI("已同步", `最後上傳：${new Date().toLocaleTimeString()}（Gist ID: ${gistCfg.gistId.slice(0, 8)}…）`);
+      } catch (err) {
+        updateSyncStatusUI("上傳失敗", `同步失敗：${err.message}`, true);
+      }
+    }
+
+    async function pullFromGist(manual = false) {
+      if (!gistCfg.token || !gistCfg.gistId) {
+        if (manual) alert("請先點擊「設定同步」填入 Token 與 Gist ID。");
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistCfg.gistId}`, {
+          headers: { "Authorization": `Bearer ${gistCfg.token}`, "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const fileObj = data.files?.[GIST_FILENAME];
+        if (fileObj && fileObj.content) {
+          const remote = JSON.parse(fileObj.content);
+          // 智慧合併：每張卡保留 lastReview 較新的紀錄
+          const remoteSrs = remote.srsState || {};
+          Object.keys(remoteSrs).forEach(cid => {
+            const r = remoteSrs[cid];
+            const l = srsState[cid];
+            if (!l || (r.lastReview || 0) >= (l.lastReview || 0)) {
+              srsState[cid] = r;
+            }
+          });
+          unfamiliarMap = { ...(remote.unfamiliarMap || {}), ...unfamiliarMap };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(srsState));
+          localStorage.setItem(UNFAMILIAR_KEY, JSON.stringify(unfamiliarMap));
+          refreshDashboard();
+          updateUnfamiliarCount();
+          if (document.getElementById("panel-study").classList.contains("active")) renderStudyView();
+        }
+        updateSyncStatusUI("已同步", `最後拉取：${new Date().toLocaleTimeString()}（Gist ID: ${gistCfg.gistId.slice(0, 8)}…）`);
+      } catch (err) {
+        updateSyncStatusUI("拉取失敗", `同步失敗：${err.message}`, true);
+      }
+    }
+
+    // Init
+    populateSelectors();
+    refreshDashboard();
+    renderAudioList();
+    if (gistCfg.token && gistCfg.gistId) {
+      updateSyncStatusUI("同步中...", "正在從雲端拉取最新進度...");
+      pullFromGist(false);
+    }
+  </script>
+</body>
+</html>

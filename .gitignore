@@ -1,0 +1,15 @@
+# 僅推送 GitHub Pages 靜態網頁與音檔，排除大型影片與本機資料
+video/
+*.mp4
+*.docx
+.~lock.*
+EDP_學習中心.html
+Anki卡組/
+quiz_submissions/
+讀書筆記/
+測驗考卷/
+逐字稿/
+.agents/
+__pycache__/
+*.py
+*.pyc
