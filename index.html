@@ -260,7 +260,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.2）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.3）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -417,6 +417,11 @@
       </div>
 
       <div id="quiz-result-area" class="card" style="display:none;"></div>
+
+      <div id="quiz-history-card" class="card">
+        <h3 style="margin-top:0;">歷史測驗紀錄（跨裝置雲端同步）</h3>
+        <div id="quiz-history-list"></div>
+      </div>
     </section>
 
     <!-- 4. Audio Shadowing -->
@@ -445,8 +450,10 @@
     const DB = window.EDP_DB || { lessons: [] };
     const STORAGE_KEY = "edp_srs_state_v1";
     const UNFAMILIAR_KEY = "edp_unfamiliar_v1";
+    const QUIZ_HISTORY_KEY = "edp_quiz_history_v1";
     let srsState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let unfamiliarMap = JSON.parse(localStorage.getItem(UNFAMILIAR_KEY) || "{}");
+    let quizHistory = JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY) || "[]");
     let studySubMode = "notes";
     let hideZhInTranscript = false;
     let srsQueue = [];
@@ -1024,6 +1031,7 @@
       });
 
       const submission = {
+        submission_id: `${activeQuizLesson.id}_${Date.now()}`,
         lesson_id: activeQuizLesson.id,
         lesson_title: activeQuizLesson.title,
         submitted_at: new Date().toISOString(),
@@ -1032,6 +1040,12 @@
         objective_mcq_score: `${mcqEarned}/${mcqTotal}`,
         answers
       };
+
+      quizHistory.unshift(submission);
+      if (quizHistory.length > 50) quizHistory = quizHistory.slice(0, 50);
+      localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(quizHistory));
+      renderQuizHistory();
+      scheduleAutoPush();
 
       const jsonStr = JSON.stringify(submission, null, 2);
       window._lastSubmissionJson = jsonStr;
@@ -1067,6 +1081,53 @@
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = window._lastSubmissionName;
+      a.click();
+    }
+
+    function renderQuizHistory() {
+      const listEl = document.getElementById("quiz-history-list");
+      if (!listEl) return;
+      if (!quizHistory.length) {
+        listEl.innerHTML = "<p style='color:var(--muted); margin-bottom:0;'>目前尚無測驗紀錄。完成一次限時測驗後，紀錄會自動儲存並同步至雲端。</p>";
+        return;
+      }
+      listEl.innerHTML = quizHistory.map((item, idx) => {
+        const dt = new Date(item.submitted_at).toLocaleString();
+        const mins = Math.floor((item.elapsed_seconds || 0) / 60);
+        const secs = (item.elapsed_seconds || 0) % 60;
+        return `
+          <div class="lesson-row">
+            <div>
+              <strong>${item.lesson_id}：${item.lesson_title}</strong>
+              <div style="font-size:0.86rem; color:var(--muted);">
+                交卷時間：${dt} ｜ 耗時 ${mins}分${secs}秒 ｜ 選擇題得分：${item.objective_mcq_score}
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="copyHistoryForAI(${idx})">複製給 AI 批改</button>
+              <button class="btn btn-outline" onclick="downloadHistoryItem(${idx})">下載 JSON</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function copyHistoryForAI(idx) {
+      const item = quizHistory[idx];
+      if (!item) return;
+      const prompt = "請幫我批改這份 EDP 限時測驗作答紀錄（滿分 100 分），給予逐題評分與改進建議，並將我的錯題自動加入 SRS 補強卡與 Anki 卡組：\n\n```json\n" +
+        JSON.stringify(item, null, 2) + "\n```";
+      navigator.clipboard.writeText(prompt).then(() => {
+        alert("已複製該筆測驗紀錄！請直接貼到對話框傳送給 AI 進行批改。");
+      });
+    }
+
+    function downloadHistoryItem(idx) {
+      const item = quizHistory[idx];
+      if (!item) return;
+      const blob = new Blob([JSON.stringify(item, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${item.lesson_id}_作答紀錄_${(item.submitted_at || "").slice(0,10)}.json`;
       a.click();
     }
 
@@ -1203,7 +1264,7 @@
             public: false,
             files: {
               [GIST_FILENAME]: {
-                content: JSON.stringify({ srsState, unfamiliarMap, updatedAt: new Date().toISOString() }, null, 2)
+                content: JSON.stringify({ srsState, unfamiliarMap, quizHistory, updatedAt: new Date().toISOString() }, null, 2)
               }
             }
           };
@@ -1245,7 +1306,7 @@
           body: JSON.stringify({
             files: {
               [GIST_FILENAME]: {
-                content: JSON.stringify({ srsState, unfamiliarMap, updatedAt: new Date().toISOString() }, null, 2)
+                content: JSON.stringify({ srsState, unfamiliarMap, quizHistory, updatedAt: new Date().toISOString() }, null, 2)
               }
             }
           })
@@ -1282,10 +1343,24 @@
             }
           });
           unfamiliarMap = { ...(remote.unfamiliarMap || {}), ...unfamiliarMap };
+          const remoteQuiz = remote.quizHistory || [];
+          const seenQuiz = new Set(quizHistory.map(q => q.submission_id || q.submitted_at));
+          remoteQuiz.forEach(q => {
+            const key = q.submission_id || q.submitted_at;
+            if (key && !seenQuiz.has(key)) {
+              quizHistory.push(q);
+              seenQuiz.add(key);
+            }
+          });
+          quizHistory.sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at));
+          if (quizHistory.length > 50) quizHistory = quizHistory.slice(0, 50);
+
           localStorage.setItem(STORAGE_KEY, JSON.stringify(srsState));
           localStorage.setItem(UNFAMILIAR_KEY, JSON.stringify(unfamiliarMap));
+          localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(quizHistory));
           refreshDashboard();
           updateUnfamiliarCount();
+          renderQuizHistory();
           if (document.getElementById("panel-study").classList.contains("active")) renderStudyView();
         }
         updateSyncStatusUI("已同步", `最後拉取：${new Date().toLocaleTimeString()}（Gist ID: ${gistCfg.gistId.slice(0, 8)}…）`);
@@ -1298,6 +1373,7 @@
     populateSelectors();
     refreshDashboard();
     renderAudioList();
+    renderQuizHistory();
     if (gistCfg.token && gistCfg.gistId) {
       updateSyncStatusUI("同步中...", "正在從雲端拉取最新進度...");
       pullFromGist(false);
