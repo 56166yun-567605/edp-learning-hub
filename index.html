@@ -260,7 +260,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.4）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.5）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -456,6 +456,7 @@
     let quizHistory = JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY) || "[]");
     let studySubMode = "notes";
     let hideZhInTranscript = false;
+    let selectedTranscriptSec = 0; // -1 表示全部展開，0..N 表示只顯示該段落
     let srsQueue = [];
     let srsIdx = 0;
     let srsShowBack = false;
@@ -743,14 +744,40 @@
           area.innerHTML = "<div class='card'>本課尚未匯入逐字稿資料。</div>";
           return;
         }
+        if (selectedTranscriptSec >= secs.length) selectedTranscriptSec = 0;
+        const visibleSecs = selectedTranscriptSec === -1
+          ? secs.map((s, i) => ({ s, i }))
+          : [{ s: secs[selectedTranscriptSec], i: selectedTranscriptSec }];
+
         area.innerHTML = `
-          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <strong>中英對照逐字稿（點擊段落播放可邊聽邊對照）</strong>
-            <button class="btn btn-outline" onclick="hideZhInTranscript=!hideZhInTranscript; renderStudyView();">
-              ${hideZhInTranscript ? "顯示中文翻譯" : "隱藏中文（純英盲讀）"}
-            </button>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <strong>選擇要學習的段落（點擊即可對照逐字稿與播放）：</strong>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn ${selectedTranscriptSec === -1 ? 'btn-primary' : 'btn-outline'}" onclick="selectedTranscriptSec=-1; renderStudyView();">顯示全部段落</button>
+                <button class="btn btn-outline" onclick="hideZhInTranscript=!hideZhInTranscript; renderStudyView();">
+                  ${hideZhInTranscript ? "顯示中文翻譯" : "隱藏中文（純英盲讀）"}
+                </button>
+              </div>
+            </div>
+            ${secs.map((s, i) => {
+              const isSel = selectedTranscriptSec === i;
+              const isPlayingThis = activeStudySectionIdx === i;
+              return `
+                <div class="audio-row">
+                  <span style="${isPlayingThis ? 'color:var(--danger); font-weight:700;' : (isSel ? 'color:var(--accent); font-weight:700;' : '')}">
+                    ${isPlayingThis ? '▶ ' : ''}${s.title}
+                  </span>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn ${isSel ? 'btn-primary' : 'btn-outline'}" onclick="selectedTranscriptSec=${i}; renderStudyView();">
+                      ${isSel ? '學習中' : '選擇此段'}
+                    </button>
+                    ${s.audio_file ? `<button class="btn ${isPlayingThis ? 'btn-danger' : 'btn-outline'}" onclick="selectedTranscriptSec=${i}; renderStudyView(); playStudyAudio('${s.audio_file.replace(/'/g, "\\'")}', ${i});">${isPlayingThis ? '播放中' : '▶ 播放'}</button>` : ""}
+                  </div>
+                </div>`;
+            }).join("")}
           </div>
-          ${secs.map((s, sIdx) => `
+          ${visibleSecs.map(({ s, i: sIdx }) => `
             <div class="card">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
                 <h3 style="margin:0; color:var(--primary);">${s.title}</h3>
