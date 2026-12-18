@@ -260,7 +260,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.3）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.4）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -1048,6 +1048,7 @@
       scheduleAutoPush();
 
       const jsonStr = JSON.stringify(submission, null, 2);
+      window._lastSubmissionObj = submission;
       window._lastSubmissionJson = jsonStr;
       window._lastSubmissionName = `${activeQuizLesson.id}_作答紀錄_${new Date().toISOString().slice(0,10)}.json`;
 
@@ -1060,12 +1061,14 @@
         </h2>
         <p>作答耗時：<strong>${Math.floor(elapsedSec / 60)} 分 ${elapsedSec % 60} 秒</strong> ｜ 選擇題即時得分：<strong>${mcqEarned} / ${mcqTotal} 分</strong>（手寫／翻譯題待 AI 評分）</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin:16px 0;">
-          <button class="btn btn-primary" onclick="copySubmissionForAI()">一鍵複製給 AI 直接評分</button>
+          <button class="btn btn-success" onclick="showInstantGrade(window._lastSubmissionObj)">一鍵即時評分與改進建議</button>
+          <button class="btn btn-primary" onclick="copySubmissionForAI()">複製給 AI 深度批改</button>
           <button class="btn btn-outline" onclick="downloadSubmission()">下載作答紀錄 (.json)</button>
           <button class="btn btn-outline" onclick="document.getElementById('quiz-setup-card').style.display='block'; document.getElementById('quiz-result-area').style.display='none';">返回測驗選單</button>
         </div>
         <div id="copy-toast" style="color:var(--success); font-weight:600;"></div>
-        <pre style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:280px; font-size:0.85rem;">${jsonStr.replace(/</g, "&lt;")}</pre>
+        <div id="instant-grade-box" style="margin-top:14px;"></div>
+        <pre style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:240px; font-size:0.85rem; margin-top:14px;">${jsonStr.replace(/</g, "&lt;")}</pre>
       `;
     }
 
@@ -1104,11 +1107,124 @@
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-success" onclick="showInstantGrade(quizHistory[${idx}])">即時評分與建議</button>
               <button class="btn btn-primary" onclick="copyHistoryForAI(${idx})">複製給 AI 批改</button>
               <button class="btn btn-outline" onclick="downloadHistoryItem(${idx})">下載 JSON</button>
             </div>
           </div>`;
+      }).join("") + `<div id="history-grade-box" style="margin-top:14px;"></div>`;
+    }
+
+    function _normText(s) {
+      return (s || "").toLowerCase().replace(/[^a-z0-9'\s-]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function showInstantGrade(sub) {
+      if (!sub || !sub.answers) return;
+      let totalEarned = 0, totalMax = 0;
+      const weakItems = [];
+      const rowsHtml = sub.answers.map(a => {
+        totalMax += a.points || 0;
+        const uRaw = (a.user_answer || "").trim();
+        const rRaw = (a.reference_answer || "").trim();
+        let earned = 0;
+        let status = "❌ 未達標";
+
+        if (!uRaw) {
+          earned = 0;
+          status = "❌ 未作答";
+        } else if (a.type === "mcq") {
+          if (uRaw.toUpperCase() === rRaw.toUpperCase()) {
+            earned = a.points;
+            status = "✅ 正確";
+          } else {
+            earned = 0;
+            status = "❌ 錯誤";
+          }
+        } else {
+          const uNorm = _normText(uRaw);
+          const alts = rRaw.split("/").map(x => _normText(x)).filter(Boolean);
+          if (alts.some(alt => uNorm === alt || (alt.length > 3 && uNorm.includes(alt)))) {
+            earned = a.points;
+            status = "✅ 正確";
+          } else {
+            // 詞彙重疊度評分（適用改錯與中翻英）
+            const refWords = _normText(rRaw).split(" ").filter(w => w.length > 2);
+            const uWords = new Set(uNorm.split(" "));
+            const hits = refWords.filter(w => uWords.has(w)).length;
+            const ratio = refWords.length ? hits / refWords.length : 0;
+            if (ratio >= 0.75) {
+              earned = Math.round(a.points * 0.85);
+              status = "⚠️ 接近（請核對細節）";
+            } else if (ratio >= 0.45) {
+              earned = Math.round(a.points * 0.5);
+              status = "⚠️ 部分得分";
+            } else {
+              earned = 0;
+              status = "❌ 待加強";
+            }
+          }
+        }
+
+        totalEarned += earned;
+        if (earned < a.points) weakItems.push(a);
+
+        return `
+          <div style="padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; background:${earned === a.points ? '#f0fdf4' : (earned > 0 ? '#fffbeb' : '#fef2f2')};">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <strong>${a.id.toUpperCase()} · ${status}</strong>
+              <strong>${earned} / ${a.points} 分</strong>
+            </div>
+            <div style="font-size:0.9rem; margin-top:4px;"><strong>你的答案：</strong>${uRaw || "（空白）"}</div>
+            <div style="font-size:0.9rem; color:var(--accent);"><strong>參考答案：</strong>${rRaw}</div>
+            ${a.explanation ? `<div style="font-size:0.86rem; color:var(--muted); margin-top:2px;">解析：${a.explanation}</div>` : ""}
+          </div>`;
       }).join("");
+
+      const advice = weakItems.length === 0
+        ? "太強了！全數題目皆完美命中，建議繼續推進下一課或用 1.2x 倍速複聽語音。"
+        : `本次共有 ${weakItems.length} 題失分（${weakItems.map(w => w.id.toUpperCase()).join("、")}），建議點擊下方按鈕將錯題加入 SRS 高頻複習，並在 1–2 天後重測。`;
+
+      window._lastWeakItems = { lessonId: sub.lesson_id, items: weakItems };
+
+      const html = `
+        <div style="border:2px solid var(--success); border-radius:12px; padding:16px; background:#fff;">
+          <h3 style="margin-top:0; color:var(--primary);">即時評分報告：${totalEarned} / ${totalMax} 分</h3>
+          <div class="fc-hint" style="margin-bottom:12px;"><strong>改進建議：</strong>${advice}</div>
+          ${weakItems.length ? `<button class="btn btn-warn" style="margin-bottom:12px;" onclick="addWeakItemsToSRS()">一鍵將這 ${weakItems.length} 題錯題加入 SRS 高頻複習</button>` : ""}
+          <div id="weak-srs-toast" style="color:var(--success); font-weight:600; margin-bottom:10px;"></div>
+          ${rowsHtml}
+        </div>`;
+
+      const box1 = document.getElementById("instant-grade-box");
+      const box2 = document.getElementById("history-grade-box");
+      if (document.getElementById("quiz-result-area").style.display !== "none" && box1) {
+        box1.innerHTML = html;
+      } else if (box2) {
+        box2.innerHTML = html;
+      }
+    }
+
+    function addWeakItemsToSRS() {
+      const data = window._lastWeakItems;
+      if (!data || !data.items.length) return;
+      data.items.forEach(a => {
+        const key = `quiz_${data.lessonId}_${a.id}`;
+        unfamiliarMap[key] = {
+          itemId: key,
+          lessonId: data.lessonId,
+          title: `${a.id.toUpperCase()} 測驗錯題：${a.prompt}`,
+          body: `參考答案：${a.reference_answer}\n解析：${a.explanation}`,
+          cardId: "",
+          markedAt: new Date().toISOString()
+        };
+        srsState[`auto_${key}`] = { intervalDays: 0, ease: 2.2, reps: 0, lapses: 1, due: nowMs() };
+      });
+      localStorage.setItem(UNFAMILIAR_KEY, JSON.stringify(unfamiliarMap));
+      saveSrsState();
+      updateUnfamiliarCount();
+      const t = document.getElementById("weak-srs-toast");
+      if (t) t.textContent = `已將 ${data.items.length} 題錯題加入 SRS 高頻複習並同步雲端！`;
     }
 
     function copyHistoryForAI(idx) {
