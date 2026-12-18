@@ -61,6 +61,21 @@
       background: #fff;
       color: var(--primary);
     }
+    .study-sticky-card {
+      position: sticky;
+      top: 86px;
+      z-index: 20;
+      border: 2px solid var(--accent);
+    }
+    @media (max-width: 700px) {
+      header { padding: 8px 12px; gap: 6px; }
+      header h1 { font-size: 1.05rem; }
+      header .sub { display: none; }
+      nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+      .tab-btn { padding: 5px 10px; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
+      .study-sticky-card { top: 76px; padding: 10px 12px; margin-bottom: 12px; }
+      .quiz-sticky-bar { top: 76px; padding: 8px 12px; }
+    }
     main {
       max-width: 980px;
       margin: 24px auto;
@@ -260,7 +275,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.6）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.7）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -352,22 +367,27 @@
 
     <!-- 1.5 Study & Bookmark (Notes + Transcript + Audio) -->
     <section id="panel-study" class="panel">
-      <div class="card" style="position:sticky; top:86px; z-index:20; border:2px solid var(--accent);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong>課程：</strong>
-            <select id="study-lesson-select" onchange="renderStudyView()"></select>
-            <button class="btn btn-primary" id="btn-view-notes" onclick="setStudySubMode('notes')">讀書筆記（標記不熟）</button>
-            <button class="btn btn-outline" id="btn-view-trans" onclick="setStudySubMode('transcript')">中英對照逐字稿</button>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-outline" onclick="setStudyRate(0.85)">0.85x</button>
-            <button class="btn btn-outline" onclick="setStudyRate(1.0)">1.0x</button>
-            <button class="btn btn-outline" onclick="setStudyRate(1.2)">1.2x</button>
-            <button class="btn btn-warn" onclick="copyUnfamiliarForAI()">匯出不熟標記 (<span id="unfamiliar-count">0</span>)</button>
+      <div class="card study-sticky-card" id="study-sticky-card">
+        <div id="study-controls-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>課程：</strong>
+              <select id="study-lesson-select" onchange="renderStudyView()"></select>
+              <button class="btn btn-primary" id="btn-view-notes" onclick="setStudySubMode('notes')">讀書筆記（標記不熟）</button>
+              <button class="btn btn-outline" id="btn-view-trans" onclick="setStudySubMode('transcript')">中英對照逐字稿</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="setStudyRate(0.85)">0.85x</button>
+              <button class="btn btn-outline" onclick="setStudyRate(1.0)">1.0x</button>
+              <button class="btn btn-outline" onclick="setStudyRate(1.2)">1.2x</button>
+              <button class="btn btn-warn" onclick="copyUnfamiliarForAI()">匯出不熟標記 (<span id="unfamiliar-count">0</span>)</button>
+            </div>
           </div>
         </div>
-        <audio id="study-audio-player" controls style="width:100%;"></audio>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <audio id="study-audio-player" controls style="flex:1; min-width:0; height:38px;"></audio>
+          <button class="btn btn-outline" id="btn-toggle-study-tools" style="padding:6px 10px; font-size:0.82rem; white-space:nowrap;" onclick="toggleStudyControls()">收合 ▴</button>
+        </div>
         <div id="study-toast" style="color:var(--success); font-size:0.9rem; font-weight:600; margin-top:4px;"></div>
       </div>
 
@@ -597,6 +617,15 @@
       document.getElementById("study-audio-player").playbackRate = rate;
     }
 
+    function toggleStudyControls(forceCollapse = null) {
+      const wrap = document.getElementById("study-controls-wrap");
+      const btn = document.getElementById("btn-toggle-study-tools");
+      if (!wrap || !btn) return;
+      const shouldHide = forceCollapse !== null ? forceCollapse : (wrap.style.display !== "none");
+      wrap.style.display = shouldHide ? "none" : "block";
+      btn.textContent = shouldHide ? "工具列 ▾" : "收合 ▴";
+    }
+
     let activeStudySectionIdx = -1;
     let activeStudyLineIdx = -1;
 
@@ -626,6 +655,7 @@
       activeStudyLineIdx = -1;
       p.src = src;
       p.play();
+      if (window.innerWidth <= 700) toggleStudyControls(true);
       updateStudyActiveLineUI();
     }
 
