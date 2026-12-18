@@ -260,7 +260,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.5）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.6）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -658,7 +658,12 @@
       document.querySelectorAll(".t-line.active-line").forEach(el => el.classList.remove("active-line"));
       if (activeStudySectionIdx >= 0 && activeStudyLineIdx >= 0) {
         const el = document.getElementById(`tline_${activeStudySectionIdx}_${activeStudyLineIdx}`);
-        if (el) el.classList.add("active-line");
+        if (el) {
+          el.classList.add("active-line");
+          if (document.getElementById("panel-study").classList.contains("active") && studySubMode === "transcript") {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
       }
     }
 
