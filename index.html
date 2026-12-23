@@ -277,7 +277,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.8）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.9）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
@@ -450,9 +450,10 @@
     <section id="panel-audio" class="panel">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <strong>選擇課程：</strong>
-            <select id="audio-lesson-select" onchange="renderAudioList()"></select>
+            <select id="audio-lesson-select" onchange="stopPlayAllAudio(); renderAudioList()"></select>
+            <button class="btn btn-primary" id="btn-play-all-audio" onclick="togglePlayAllAudio()">▶ 全部跟讀</button>
           </div>
           <div>
             <strong>播放倍速：</strong>
@@ -1313,6 +1314,34 @@
 
     // Audio player
     let currentAudioSrc = "";
+    let isPlayingAllAudio = false;
+    let currentAudioRate = 1.0;
+
+    function updatePlayAllBtn() {
+      const btn = document.getElementById("btn-play-all-audio");
+      if (!btn) return;
+      btn.textContent = isPlayingAllAudio ? "⏹ 停止全部跟讀" : "▶ 全部跟讀";
+      btn.className = isPlayingAllAudio ? "btn btn-danger" : "btn btn-primary";
+    }
+
+    function stopPlayAllAudio() {
+      isPlayingAllAudio = false;
+      updatePlayAllBtn();
+    }
+
+    function togglePlayAllAudio() {
+      if (isPlayingAllAudio) {
+        stopPlayAllAudio();
+        document.getElementById("main-audio-player").pause();
+        return;
+      }
+      const lessonId = document.getElementById("audio-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      if (!lesson || !lesson.audio_parts?.length) return;
+      isPlayingAllAudio = true;
+      updatePlayAllBtn();
+      playAudioPart(`${lesson.audio_dir}/${lesson.audio_parts[0].name}`, true);
+    }
 
     function jumpToAudio(lessonId) {
       switchTab("audio");
@@ -1341,17 +1370,33 @@
       }).join("");
     }
 
-    function playAudioPart(src) {
+    function playAudioPart(src, keepPlayAll = false) {
+      if (!keepPlayAll) stopPlayAllAudio();
       currentAudioSrc = src;
       const player = document.getElementById("main-audio-player");
       player.src = src;
+      player.playbackRate = currentAudioRate;
       player.play();
       renderAudioList();
     }
 
     function setAudioRate(rate) {
+      currentAudioRate = rate;
       document.getElementById("main-audio-player").playbackRate = rate;
     }
+
+    document.getElementById("main-audio-player").addEventListener("ended", () => {
+      if (!isPlayingAllAudio) return;
+      const lessonId = document.getElementById("audio-lesson-select").value;
+      const lesson = (DB.lessons || []).find(l => l.id === lessonId);
+      if (!lesson || !lesson.audio_parts?.length) { stopPlayAllAudio(); return; }
+      const idx = lesson.audio_parts.findIndex(p => `${lesson.audio_dir}/${p.name}` === currentAudioSrc);
+      if (idx >= 0 && idx + 1 < lesson.audio_parts.length) {
+        playAudioPart(`${lesson.audio_dir}/${lesson.audio_parts[idx + 1].name}`, true);
+      } else {
+        stopPlayAllAudio();
+      }
+    });
 
     // Progress export / import
     function exportProgress() {
