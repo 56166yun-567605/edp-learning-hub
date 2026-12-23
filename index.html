@@ -45,6 +45,8 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      flex: 1;
+      justify-content: center;
     }
     .tab-btn {
       background: rgba(255,255,255,0.12);
@@ -71,7 +73,7 @@
       header { padding: 8px 12px; gap: 6px; }
       header h1 { font-size: 1.05rem; }
       header .sub { display: none; }
-      nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+      nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; flex: none; justify-content: safe center; padding-bottom: 2px; }
       .tab-btn { padding: 5px 10px; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
       .study-sticky-card { top: 76px; padding: 10px 12px; margin-bottom: 12px; }
       .quiz-sticky-bar { top: 76px; padding: 8px 12px; }
@@ -275,7 +277,7 @@
   <header>
     <div>
       <h1>EDP 英語學習中心</h1>
-      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.7）</div>
+      <div class="sub">路線 B｜SRS 間隔重複 × 限時互動測驗 × AI 批改閉環（v1.8）</div>
     </div>
     <nav>
       <button class="tab-btn active" onclick="switchTab('dashboard')">總覽與任務</button>
