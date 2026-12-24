@@ -1,6 +1,6 @@
 window.EDP_DB = {
   "version": 1,
-  "updated_at": "2026-12-17T12:32:28+08:00",
+  "updated_at": "2026-12-24T13:39:39+08:00",
   "lessons": [
     {
       "id": "EDP_01",
@@ -4923,6 +4923,1166 @@ window.EDP_DB = {
               "zh": "你的進步不會止步於此。點擊下一部影片，更多簡單對話、真實故事與日常片語正等著你。",
               "start": 239.36,
               "end": 270.875
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EDP_03",
+      "lesson_num": 3,
+      "title": "Thinking About Work at Night",
+      "audio_dir": "語音/EDP_第03課_Thinking_About_Work_at_Night",
+      "audio_parts": [
+        {
+          "name": "01_Intro_開場寒暄與失眠主題介紹.mp3"
+        },
+        {
+          "name": "02_Part1_On_My_Mind_工作縈繞心頭.mp3"
+        },
+        {
+          "name": "03_Part2_Lie_Awake_與_Sunday_Scaries.mp3"
+        },
+        {
+          "name": "04_Part3_為何夜晚容易放大煩惱.mp3"
+        },
+        {
+          "name": "05_Part4_Switch_Off_與_Unplug_下班關機.mp3"
+        },
+        {
+          "name": "06_Part5_Overthinking_過度思考與自我寬容.mp3"
+        },
+        {
+          "name": "07_Part6_Brain_Dump_睡前清空大腦與暫停.mp3"
+        },
+        {
+          "name": "08_Part7_Wind_Down_與_Bedtime_Routine.mp3"
+        },
+        {
+          "name": "09_Part8_Set_Boundaries_設定界線與下班.mp3"
+        },
+        {
+          "name": "10_Part9_Listen_Again_跟讀複習.mp3"
+        },
+        {
+          "name": "11_Part10_Vent_與_Burnout_情緒出口與休息.mp3"
+        },
+        {
+          "name": "12_Part11_睡前五步驟計畫.mp3"
+        },
+        {
+          "name": "13_Part12_Word_Tour_單字片語總複習.mp3"
+        },
+        {
+          "name": "14_Outro_暖心鼓勵與結語.mp3"
+        }
+      ],
+      "cards": [
+        {
+          "id": "EDP_03_c01",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "Yes, work was ______ all night.",
+          "hint": "縈繞在心頭、一直想著",
+          "back": "on my mind",
+          "ipa": "[ɑn maɪ maɪnd]",
+          "example": "My new job is on my mind.",
+          "example_zh": "我的新工作一直在我腦海裡打轉。"
+        },
+        {
+          "id": "EDP_03_c02",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I ______ for two hours last night thinking about Monday.",
+          "hint": "躺在床上睡不著（lie awake 過去式）",
+          "back": "lay awake",
+          "ipa": "[le əˈwek]",
+          "example": "She lies awake when she is worried.",
+          "example_zh": "她擔心的時候就會躺著睡不著。"
+        },
+        {
+          "id": "EDP_03_c03",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I had ______. I kept thinking about Monday.",
+          "hint": "週日夜晚焦慮症",
+          "back": "the Sunday scaries",
+          "ipa": "[ðə ˈsʌndeɪ ˈskɛriz]",
+          "example": "I have the Sunday scaries again.",
+          "example_zh": "我又開始週日晚上焦慮了。"
+        },
+        {
+          "id": "EDP_03_c04",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "Don't ______ it ______. It's just a small mistake.",
+          "hint": "小題大作、過度放大（blow ... out of proportion）",
+          "back": "blow / out of proportion",
+          "ipa": "[blo aʊt əv prəˈpɔrʃən]",
+          "example": "At night, I blow things out of proportion.",
+          "example_zh": "到了晚上，我總是會把事情過度放大。"
+        },
+        {
+          "id": "EDP_03_c05",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "It's hard to ______ when you work from home.",
+          "hint": "下班關機、停止想工作",
+          "back": "switch off",
+          "ipa": "[swɪtʃ ɔf]",
+          "example": "I need to switch off my work brain.",
+          "example_zh": "我需要關掉我的工作大腦。"
+        },
+        {
+          "id": "EDP_03_c06",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I want to ______ after 6 o'clock. No emails, no calls.",
+          "hint": "拔掉插頭、徹底遠離工作連線",
+          "back": "unplug",
+          "ipa": "[ʌnˈplʌɡ]",
+          "example": "I unplug on weekends.",
+          "example_zh": "我週末會徹底斷開工作連線。"
+        },
+        {
+          "id": "EDP_03_c07",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I tried a ______. I wrote all my work tasks in a notebook.",
+          "hint": "睡前清空大腦法",
+          "back": "brain dump",
+          "ipa": "[bren dʌmp]",
+          "example": "A brain dump helps me feel calm.",
+          "example_zh": "清空大腦能幫我感到平靜。"
+        },
+        {
+          "id": "EDP_03_c08",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I will ______ the email tomorrow.",
+          "hint": "處理、應對",
+          "back": "deal with",
+          "ipa": "[dil wɪð]",
+          "example": "She dealt with the problem quickly.",
+          "example_zh": "她很快地處理了這個問題。"
+        },
+        {
+          "id": "EDP_03_c09",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I will put my work thoughts ______ until the morning.",
+          "hint": "先按下暫停鍵",
+          "back": "on pause",
+          "ipa": "[ɑn pɔz]",
+          "example": "Let's put it on pause for tonight.",
+          "example_zh": "今晚我們就先按下暫停吧。"
+        },
+        {
+          "id": "EDP_03_c10",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I ______ with a warm shower and a cup of tea.",
+          "hint": "慢慢放鬆靜下來準備睡覺",
+          "back": "wind down",
+          "ipa": "[waɪnd daʊn]",
+          "example": "What do you do to wind down?",
+          "example_zh": "你都做什麼來放鬆入睡？"
+        },
+        {
+          "id": "EDP_03_c11",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "I ______ with my work. I don't answer emails after 7 p.m.",
+          "hint": "設定界線",
+          "back": "set boundaries",
+          "ipa": "[sɛt ˈbaʊndəriz]",
+          "example": "Good boundaries help me rest.",
+          "example_zh": "良好的界線能幫助我好好休息。"
+        },
+        {
+          "id": "EDP_03_c12",
+          "type": "cloze",
+          "priority": "normal",
+          "front": "No, I'm ______. I will answer first thing tomorrow.",
+          "hint": "已經下班了",
+          "back": "off the clock",
+          "ipa": "[ɔf ðə klɑk]",
+          "example": "Sorry, I'm off the clock. Let's talk tomorrow.",
+          "example_zh": "抱歉我下班了，我們明天再聊。"
+        },
+        {
+          "id": "EDP_03_c13",
+          "type": "native",
+          "priority": "normal",
+          "front": "【中式英文避坑】想表達「我昨晚躺著睡不著」，避免寫 I lied awake，正確怎麼說？",
+          "hint": "lie 的不規則過去式",
+          "back": "I lay awake last night.",
+          "ipa": "[aɪ le əˈwek]",
+          "example": "I lay awake until 2 o'clock.",
+          "example_zh": "我昨晚醒到兩點。"
+        },
+        {
+          "id": "EDP_03_c14",
+          "type": "native",
+          "priority": "normal",
+          "front": "【口說句型】同事想跟你抱怨吐苦水（Can I vent for a minute?），你要如何親切回應「我洗耳恭聽」？",
+          "hint": "I'm all ...",
+          "back": "Sure, I'm all ears!",
+          "ipa": "[ʃʊr aɪm ɔl ɪrz]",
+          "example": "Sure, I'm all ears. What's going on?",
+          "example_zh": "當然，我洗耳恭聽，發生什麼事了？"
+        },
+        {
+          "id": "EDP_03_c15",
+          "type": "audio",
+          "priority": "normal",
+          "front": "【聽力跟讀】聆聽 Part 12 Word Tour 總複習，注意「switch off」「off the clock」「all ears」的連音。",
+          "hint": "swɪtʃ_ɔf / ɔf ðə klɑk / ɔl_ɪrz",
+          "back": "switch off / off the clock / all ears",
+          "ipa": "",
+          "example": "I can't switch off after work.",
+          "example_zh": "我下班後大腦沒辦法關機。",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/13_Part12_Word_Tour_單字片語總複習.mp3"
+        }
+      ],
+      "quiz": {
+        "time_limit_sec": 900,
+        "total_points": 100,
+        "sections": [
+          {
+            "id": "sec1",
+            "title": "一、對話理解單選題（每題 5 分，共 20 分）",
+            "questions": [
+              {
+                "id": "q1",
+                "type": "mcq",
+                "points": 5,
+                "prompt": "Why couldn't Oris sleep at the beginning of the podcast?",
+                "choices": [
+                  "(A) He drank three cups of coffee at 10 p.m.",
+                  "(B) He kept thinking about a small work email and worried he forgot something.",
+                  "(C) His neighbor's dog was barking all night.",
+                  "(D) He had to finish a 20-page report before midnight."
+                ],
+                "answer": "B",
+                "explanation": "Oris 躺上床後想起工作小信件，擔心沒寄出或日期寫錯。"
+              },
+              {
+                "id": "q2",
+                "type": "mcq",
+                "points": 5,
+                "prompt": "According to Oris and Cory, why do small work problems feel bigger at night?",
+                "choices": [
+                  "(A) Because bosses usually send harder tasks at midnight.",
+                  "(B) Because it is quiet and we are tired, so small problems feel like monsters.",
+                  "(C) Because everyone hates Monday mornings equally.",
+                  "(D) Because we forget how to read emails in the dark."
+                ],
+                "answer": "B",
+                "explanation": "夜晚安靜加上疲憊，會讓小問題感覺像大怪物。"
+              },
+              {
+                "id": "q3",
+                "type": "mcq",
+                "points": 5,
+                "prompt": "What is a \"brain dump\" before bed?",
+                "choices": [
+                  "(A) Throwing away your work notebook.",
+                  "(B) Sleeping for 12 hours on Sunday.",
+                  "(C) Writing down all your thoughts, worries, and tasks on paper so your mind feels safe.",
+                  "(D) Watching exciting movies until you fall asleep."
+                ],
+                "answer": "C",
+                "explanation": "Brain dump 指睡前把腦中雜念與待辦事項全部寫在紙上。"
+              },
+              {
+                "id": "q4",
+                "type": "mcq",
+                "points": 5,
+                "prompt": "In the dialogue about setting boundaries, what did Oris do when his manager messaged him at 10 p.m.?",
+                "choices": [
+                  "(A) He answered immediately because he felt scared.",
+                  "(B) He turned off his laptop and quit his job.",
+                  "(C) He didn't answer because he was off the clock, and decided to reply first thing tomorrow.",
+                  "(D) He called his co-worker to vent for two hours."
+                ],
+                "answer": "C",
+                "explanation": "Oris 已經下班（off the clock），決定隔天一早第一件事再回覆。"
+              }
+            ]
+          },
+          {
+            "id": "sec2",
+            "title": "二、單字與搭配詞填空題（每題 4 分，共 24 分｜詞庫：on my mind / lay awake / switch off / overthinking / wind down / drained / boundaries）",
+            "questions": [
+              {
+                "id": "q5",
+                "type": "text",
+                "points": 4,
+                "prompt": "I _______________ for two hours last night because I couldn't stop thinking about Monday.",
+                "answer": "lay awake",
+                "explanation": "lie awake 的過去式為 lay awake。"
+              },
+              {
+                "id": "q6",
+                "type": "text",
+                "points": 4,
+                "prompt": "It is really hard to _______________ when you work from home and your laptop is in your bedroom.",
+                "answer": "switch off",
+                "explanation": "片語動詞「下班關機、停止想工作」。"
+              },
+              {
+                "id": "q7",
+                "type": "text",
+                "points": 4,
+                "prompt": "My upcoming presentation is _______________ all week.",
+                "answer": "on my mind",
+                "explanation": "片語「縈繞在我心頭」。"
+              },
+              {
+                "id": "q8",
+                "type": "text",
+                "points": 4,
+                "prompt": "Stop _______________! Everything will be fine tomorrow.",
+                "answer": "overthinking",
+                "explanation": "stop + V-ing，「停止胡思亂想」。"
+              },
+              {
+                "id": "q9",
+                "type": "text",
+                "points": 4,
+                "prompt": "I usually _______________ with a warm shower and a cup of tea before bed.",
+                "answer": "wind down",
+                "explanation": "片語動詞「慢慢放鬆靜下來」。"
+              },
+              {
+                "id": "q10",
+                "type": "text",
+                "points": 4,
+                "prompt": "After three long meetings today, I feel completely _______________.",
+                "answer": "drained",
+                "explanation": "形容詞「精疲力竭的、能量被掏空的」。"
+              }
+            ]
+          },
+          {
+            "id": "sec3",
+            "title": "三、道地表達改寫／替換題（每題 5 分，共 20 分）",
+            "questions": [
+              {
+                "id": "q11",
+                "type": "text",
+                "points": 5,
+                "prompt": "Don't think this small mistake is huge and terrible. → Don't _______________. (提示：out of proportion)",
+                "answer": "blow it out of proportion",
+                "explanation": "慣用語「把事情過度放大／小題大作」。"
+              },
+              {
+                "id": "q12",
+                "type": "text",
+                "points": 5,
+                "prompt": "I'm sorry, my work time is finished now. → I'm sorry, I'm _______________. (提示：off the clock)",
+                "answer": "off the clock",
+                "explanation": "口語表達「我下班時間到了」。"
+              },
+              {
+                "id": "q13",
+                "type": "text",
+                "points": 5,
+                "prompt": "Can I share my frustration with you for a minute? — Sure, I'm listening carefully. → Can I _______________? — Sure, I'm _______________. (提示：vent / all ears)",
+                "answer": "vent / all ears",
+                "explanation": "vent 表吐苦水；I'm all ears 表洗耳恭聽。"
+              },
+              {
+                "id": "q14",
+                "type": "text",
+                "points": 5,
+                "prompt": "I will handle this email tomorrow morning. → I will _______________ tomorrow. (提示：deal with)",
+                "answer": "deal with this email",
+                "explanation": "deal with 表著手處理某事。"
+              }
+            ]
+          },
+          {
+            "id": "sec4",
+            "title": "四、語法與中式英文改錯題（每題 4 分，共 16 分）",
+            "questions": [
+              {
+                "id": "q15",
+                "type": "text",
+                "points": 4,
+                "prompt": "請寫出正確完整句子：I lied awake until 2 a.m. thinking about my report.",
+                "answer": "I lay awake until 2 a.m. thinking about my report.",
+                "explanation": "lie（躺）的過去式是 lay，不可寫成 lied。"
+              },
+              {
+                "id": "q16",
+                "type": "text",
+                "points": 4,
+                "prompt": "請寫出正確完整句子：Don't make a big deal of it; it is just a pen.",
+                "answer": "Don't make a big deal out of it; it is just a pen.",
+                "explanation": "固定搭配為 make a big deal out of something（漏了 out）。"
+              },
+              {
+                "id": "q17",
+                "type": "text",
+                "points": 4,
+                "prompt": "請寫出正確完整句子：I'll check the file first things tomorrow morning.",
+                "answer": "I'll check the file first thing tomorrow morning.",
+                "explanation": "固定副詞片語為 first thing（單數），不加 s。"
+              },
+              {
+                "id": "q18",
+                "type": "text",
+                "points": 4,
+                "prompt": "請寫出正確完整句子：Rest is not lazy; rest is smartly.",
+                "answer": "Rest is not lazy; rest is smart.",
+                "explanation": "be 動詞 is 後面應接形容詞 smart，而非副詞 smartly。"
+              }
+            ]
+          },
+          {
+            "id": "sec5",
+            "title": "五、情境中翻英應用題（每題 10 分，共 20 分）",
+            "questions": [
+              {
+                "id": "q19",
+                "type": "text",
+                "points": 10,
+                "prompt": "我的身體在床上，但我的大腦還在工作；我需要把工作思緒先按下暫停鍵。（請使用 on pause）",
+                "answer": "My body is in bed, but my mind is still at work; I need to put my work thoughts on pause.",
+                "explanation": "正確使用 on pause（5 分），句意與文法正確（5 分）。"
+              },
+              {
+                "id": "q20",
+                "type": "text",
+                "points": 10,
+                "prompt": "我為工作設定了界線，六點以後就徹底關掉工作連線，因為我已經盡力了。（請使用 set boundaries、unplug 與 I'm doing my best）",
+                "answer": "I set boundaries with my work and unplug after 6, because I'm doing my best.",
+                "explanation": "正確運用三個指定表達（各 3 分），文法流暢（1 分）。"
+              }
+            ]
+          }
+        ]
+      },
+      "notes": {
+        "summary": "本集由 Cory 與 Oris 主持，針對「身體躺在床上，大腦卻還在工作」的夜間焦慮，透過生活對話與 5 步驟睡前放鬆計畫，教你如何用道地英文設定下班界線、清空大腦與自我寬容。",
+        "phrases": [
+          {
+            "id": "EDP_03_p01",
+            "title": "1. (be) on my mind  [ɑn maɪ maɪnd]  phr. 縈繞在心頭、一直想著某事",
+            "body": "語意解析：you keep thinking about something and cannot stop（某件事一直在你腦海中揮之不去）。\n對話原句：Yes, work was on my mind all night.\n中文翻譯：對，昨晚工作整晚都在我腦海裡打轉。\n延伸例句：My new job is on my mind. / What's on your mind?（你在想什麼心事？）",
+            "card_id": "EDP_03_c01"
+          },
+          {
+            "id": "EDP_03_p02",
+            "title": "2. lie awake  [laɪ əˈwek]  v. phr. 躺在床上睡不著（過去式 lay awake）",
+            "body": "語意解析：you are in bed, but you are not sleeping; your eyes are open or your mind is busy（人在床上但清醒著無法入睡）。\n對話原句：I lay awake for two hours last night.\n中文翻譯：我昨晚躺在床上整整兩個小時睡不著。\n延伸例句：She lies awake when she is worried.（她擔心的時候就會躺著睡不著。）",
+            "card_id": "EDP_03_c02"
+          },
+          {
+            "id": "EDP_03_p03",
+            "title": "3. the Sunday scaries  [ðə ˈsʌndeɪ ˈskɛriz]  n. phr. 週日夜晚焦慮症（收假恐懼）",
+            "body": "語意解析：feeling worried or nervous on Sunday night because the work week is coming（想到明天星期一要上班上課而感到焦慮）。\n對話原句：I had the Sunday scaries. I kept thinking about Monday.\n中文翻譯：我得了週日焦慮症，一直想著星期一的事。\n延伸例句：I have the Sunday scaries again.（我又開始週日晚上焦慮了。）",
+            "card_id": "EDP_03_c03"
+          },
+          {
+            "id": "EDP_03_p04",
+            "title": "4. blow things out of proportion  [blo θɪŋz aʊt əv prəˈpɔrʃən]  idiom 小題大作、把事情過度放大",
+            "body": "語意解析：think something is much bigger and worse than it really is（把原本的小問題想得比實際嚴重很多）。\n對話原句：At night, I blow things out of proportion.\n中文翻譯：到了晚上，我總是會把事情過度放大。\n延伸例句：Don't blow it out of proportion. It's just a small mistake.（別小題大作，這只是個小失誤。）",
+            "card_id": "EDP_03_c04"
+          },
+          {
+            "id": "EDP_03_p05",
+            "title": "5. make a big deal out of (something)  [mek ə bɪɡ dil aʊt əv]  idiom 大驚小怪、小題大作",
+            "body": "語意解析：treat a small problem as if it were huge（把小事當成大事看待）。\n對話原句：Don't make a big deal out of it.\n中文翻譯：別為這件事大驚小怪。\n延伸例句：I forgot my pen at the meeting, but my coworker said, \"Don't make a big deal out of it.\"",
+            "card_id": ""
+          },
+          {
+            "id": "EDP_03_p06",
+            "title": "6. switch off  [swɪtʃ ɔf]  v. phr. 下班關機、停止想工作並放鬆",
+            "body": "語意解析：like a light switch, stop thinking about work and relax（像關掉電燈開關一樣，把工作大腦關機）。\n對話原句：I can't switch off after work.\n中文翻譯：我下班後大腦沒辦法關機。\n延伸例句：It's hard to switch off when you work from home.（在家工作時很難真正下班放鬆。）",
+            "card_id": "EDP_03_c05"
+          },
+          {
+            "id": "EDP_03_p07",
+            "title": "7. unplug (from work)  [ʌnˈplʌɡ]  v. 拔掉插頭、徹底遠離工作／電子螢幕",
+            "body": "語意解析：stop checking work emails or messages, like taking a plug out of the wall（不再看工作訊息與手機，讓自己斷開連線）。\n對話原句：I want to unplug after 6 o'clock.\n中文翻譯：我想在六點過後徹底關掉工作連線。\n延伸例句：I unplug on weekends. No emails, no calls.（我週末會徹底離線，不收信也不接工作電話。）",
+            "card_id": "EDP_03_c06"
+          },
+          {
+            "id": "EDP_03_p08",
+            "title": "8. brain dump  [bren dʌmp]  n. phr. 清空大腦（把腦中雜念全寫在紙上）",
+            "body": "語意解析：take everything from your head and put it on paper（把所有待辦、擔憂與念頭倒出來寫在筆記本上）。\n對話原句：I tried a brain dump. I wrote all my work tasks in a notebook.\n中文翻譯：我試了清空大腦法，把所有工作任務寫進筆記本。\n延伸例句：A brain dump helps me feel calm.（睡前清空大腦能幫我感到平靜。）",
+            "card_id": "EDP_03_c07"
+          },
+          {
+            "id": "EDP_03_p09",
+            "title": "9. deal with (something)  [dil wɪð]  v. phr. 處理、應對（過去式 dealt with）",
+            "body": "語意解析：handle something; take action on a task or problem（著手處理某件事）。\n對話原句：I will deal with it tomorrow.\n中文翻譯：我明天再來處理這件事。\n延伸例句：She dealt with the problem quickly.（她很快地處理了這個問題。）",
+            "card_id": "EDP_03_c08"
+          },
+          {
+            "id": "EDP_03_p10",
+            "title": "10. put (something) on pause  [pʊt ɑn pɔz]  phr. 先按下暫停鍵",
+            "body": "語意解析：stop thinking about something now and continue later, like a video（像暫停影片一樣，先擱置到明天再繼續）。\n對話原句：I will put my work thoughts on pause until the morning.\n中文翻譯：我要把工作思緒先按暫停，直到明早再說。\n延伸例句：Let's put it on pause for tonight.（今晚我們就先按下暫停吧。）",
+            "card_id": "EDP_03_c09"
+          },
+          {
+            "id": "EDP_03_p11",
+            "title": "11. wind down  [waɪnd daʊn]  v. phr. 慢慢放鬆、讓身心靜下來準備睡覺",
+            "body": "語意解析：slowly become calm and relaxed before sleep（像發條慢慢鬆開一樣，逐漸進入休息狀態）。\n對話原句：I need to wind down after work.\n中文翻譯：我下班後需要讓自己慢慢放鬆下來。\n延伸例句：What do you do to wind down? — I wind down with a cup of tea.",
+            "card_id": "EDP_03_c10"
+          },
+          {
+            "id": "EDP_03_p12",
+            "title": "12. set boundaries  [sɛt ˈbaʊndəriz]  v. phr. 設定界線（保護時間與精力）",
+            "body": "語意解析：draw a clear line between work and rest to protect your time and energy（畫清工作與生活的界線）。\n對話原句：I set boundaries with my work.\n中文翻譯：我為自己的工作設定了界線。\n延伸例句：Good boundaries help me rest.（良好的界線能幫助我好好休息。）",
+            "card_id": "EDP_03_c11"
+          },
+          {
+            "id": "EDP_03_p13",
+            "title": "13. off the clock / clock out  [ɔf ðə klɑk]  phr. / v. phr. 下班時間了／打卡下班",
+            "body": "語意解析：off the clock = work time is finished（不在上班時間）；clock out = finish your work day（打卡下班）。\n對話原句：No, I'm off the clock. I will answer first thing tomorrow.\n中文翻譯：不，我已經下班了。我明天一早第一件事就會回覆。\n延伸例句：I clock out at 5 o'clock. Not only your body, your mind also needs to clock out.",
+            "card_id": "EDP_03_c12"
+          },
+          {
+            "id": "EDP_03_p14",
+            "title": "14. vent / get something off your chest  [vɛnt]  v. / idiom 吐苦水、一吐為快",
+            "body": "語意解析：vent = share your frustration out loud（大聲說出挫折與不滿）；get something off your chest = say what was bothering you（把悶在心裡的話說出來）。\n對話原句：Can I vent for a minute? — Sure, I'm all ears.\n中文翻譯：我可以吐苦水一分鐘嗎？— 當然，我洗耳恭聽。\n延伸例句：I feel better now. I needed to get that off my chest.",
+            "card_id": ""
+          }
+        ],
+        "vocab": [
+          {
+            "id": "EDP_03_v01",
+            "term": "overthink [ˌovɚˈθɪŋk]",
+            "pos": "v.",
+            "meaning": "過度思考、胡思亂想",
+            "example": "I always overthink at night. （我總是在晚上胡思亂想。）"
+          },
+          {
+            "id": "EDP_03_v02",
+            "term": "routine [ruˈtin]",
+            "pos": "n.",
+            "meaning": "日常作息、固定流程",
+            "example": "I have a bedtime routine. （我有睡前固定儀式。）"
+          },
+          {
+            "id": "EDP_03_v03",
+            "term": "on call [ɑn kɔl]",
+            "pos": "adj. phr.",
+            "meaning": "隨時待命的",
+            "example": "I feel like I'm always on call. （我覺得自己好像隨時都在待命。）"
+          },
+          {
+            "id": "EDP_03_v04",
+            "term": "first thing tomorrow [fɝst θɪŋ təˈmɑro]",
+            "pos": "adv. phr.",
+            "meaning": "明天一早第一件事",
+            "example": "I'll check it first thing tomorrow. （我明天一早第一件事就檢查。）"
+          },
+          {
+            "id": "EDP_03_v05",
+            "term": "all ears [ɔl ɪrz]",
+            "pos": "adj. phr.",
+            "meaning": "全神貫注傾聽、洗耳恭聽",
+            "example": "Sure, I'm all ears. What's going on? （當然，我洗耳恭聽，怎麼了？）"
+          },
+          {
+            "id": "EDP_03_v06",
+            "term": "burnout [ˈbɝnˌaʊt]",
+            "pos": "n.",
+            "meaning": "職業倦怠、身心俱疲",
+            "example": "Working too much can lead to burnout. （工作過度會導致身心俱疲。）"
+          },
+          {
+            "id": "EDP_03_v07",
+            "term": "drained [drend]",
+            "pos": "adj.",
+            "meaning": "精疲力竭的、被掏空的",
+            "example": "I feel completely drained after work. （下班後我覺得完全被掏空了。）"
+          },
+          {
+            "id": "EDP_03_v08",
+            "term": "exhausted [ɪɡˈzɔstɪd]",
+            "pos": "adj.",
+            "meaning": "筋疲力盡的",
+            "example": "I'm burned out and exhausted. （我倦怠又筋疲力盡。）"
+          },
+          {
+            "id": "EDP_03_v09",
+            "term": "worried [ˈwɝɪd]",
+            "pos": "adj.",
+            "meaning": "擔憂的",
+            "example": "I worried for two hours for nothing. （我白白擔心了兩個小時。）"
+          },
+          {
+            "id": "EDP_03_v10",
+            "term": "prepared [prɪˈpɛrd]",
+            "pos": "adj.",
+            "meaning": "有準備的",
+            "example": "You are well prepared. You will do great. （你準備得很充分，會表現得很棒。）"
+          },
+          {
+            "id": "EDP_03_v11",
+            "term": "co-worker [ˈkoˌwɝkɚ]",
+            "pos": "n.",
+            "meaning": "同事",
+            "example": "I forgot to reply to my co-worker. （我忘了回覆同事。）"
+          },
+          {
+            "id": "EDP_03_v12",
+            "term": "repetition [ˌrɛpəˈtɪʃən]",
+            "pos": "n.",
+            "meaning": "重複練習",
+            "example": "Your brain loves repetition. （你的大腦喜歡重複練習。）"
+          }
+        ],
+        "patterns": [
+          {
+            "title": "句型 1：關懷他人與詢問心事",
+            "body": "結構：You look [tired / stressed / quiet]. What's on your mind?\n應用：Hey, you look quiet. What's on your mind?"
+          },
+          {
+            "title": "句型 2：禮貌設定下班界線",
+            "body": "結構：I'm off the clock. I'll deal with it / check it first thing tomorrow.\n應用：Sorry, I'm not available after 6. I'll check it first thing tomorrow."
+          },
+          {
+            "title": "句型 3：睡前五步驟計畫（5-Step Night Plan）",
+            "body": "1. Write it down (Brain dump) → 2. Put it on pause → 3. Wind down → 4. Breathe slowly (4-2-6) → 5. Be kind to yourself: I'm doing my best. That is enough."
+          }
+        ],
+        "tips": [
+          {
+            "title": "中式英文避坑指南",
+            "body": "1. lie awake 過去式為 lay awake（不可寫 lied）。\n2. 下班了用 I'm off the clock / I clock out at 5。\n3. 別小題大作用 Don't blow things out of proportion / Don't make a big deal out of it。"
+          }
+        ]
+      },
+      "transcript": [
+        {
+          "title": "Intro：開場寒暄與失眠主題介紹（00:00 - 03:05）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/01_Intro_開場寒暄與失眠主題介紹.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Hey, hey, hey, English learners! Welcome back to the Daily English Podcast, your friendly place to learn real English, easy English, everyday English—the kind of English you actually use in real life.",
+              "zh": "嘿！各位英文學習者！歡迎回到 Daily English Podcast，這是一個讓你輕鬆學到真實、簡單又實用的日常英文的親切角落。",
+              "start": 0.0,
+              "end": 14.18
+            },
+            {
+              "speaker": "Oris",
+              "en": "Yes, welcome back everyone. We are so happy you are here. This is the podcast where we talk like real people, share simple stories, and help you feel comfortable and confident in English.",
+              "zh": "沒錯，歡迎大家回來，很高興你們在這裡。在這個節目裡，我們像真正的朋友一樣聊天、分享簡單故事，幫助你對英文感到自在又有自信。",
+              "start": 14.18,
+              "end": 26.4
+            },
+            {
+              "speaker": "Cory",
+              "en": "So, Oris, how are you today? Did you sleep well last night?",
+              "zh": "那麼 Oris，你今天好嗎？昨晚睡得好嗎？",
+              "start": 26.4,
+              "end": 48.94
+            },
+            {
+              "speaker": "Oris",
+              "en": "Mmm, you know what, Cory, not really. I went to bed on time, but my brain did not want to sleep. I was lying in bed and suddenly I remembered an email, a small email from work, and I thought: did I send it? Did I write the right date? What will my boss think?",
+              "zh": "嗯，Cory，其實不太好。我準時上床，但大腦不想睡。我躺在床上突然想起一封工作上的小信件，心想：我寄出去了嗎？日期寫對了嗎？老闆會怎麼想？",
+              "start": 48.94,
+              "end": 68.82
+            },
+            {
+              "speaker": "Cory",
+              "en": "Oh, I know this feeling very well, and that is exactly our topic today. Today we are talking about thinking about work at night.",
+              "zh": "喔，我太懂這種感覺了，而這正是我們今天的主題：晚上睡覺前一直想著工作。",
+              "start": 68.82,
+              "end": 92.88
+            },
+            {
+              "speaker": "Oris",
+              "en": "Your body is in bed, but your mind is still at the office.",
+              "zh": "你的身體在床上，但你的心卻還留在辦公室。",
+              "start": 92.88,
+              "end": 99.26
+            },
+            {
+              "speaker": "Cory",
+              "en": "Listeners, say it with us: My body is in bed, but my mind is still at work. Listen, talk about it, listen again. That is our plan.",
+              "zh": "聽眾朋友跟著我們一起唸：我的身體在床上，但我的心還在工作。聆聽、討論、再聽一遍，這就是我們的學習計畫。",
+              "start": 99.26,
+              "end": 185.01
+            }
+          ]
+        },
+        {
+          "title": "Part 1：On My Mind — 工作縈繞心頭（03:05 - 05:12）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/02_Part1_On_My_Mind_工作縈繞心頭.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Let's imagine a normal night. It is 11 o'clock at night. You close your eyes, you want to sleep, and then a small voice in your head says: Did I finish my report? What about tomorrow's meeting?",
+              "zh": "我們來想像一個普通的夜晚。晚上十一點，你閉上眼睛想睡覺，腦中卻有個小聲音問：我報告寫完了嗎？明天的會議怎麼辦？",
+              "start": 2.12,
+              "end": 31.84
+            },
+            {
+              "speaker": "Oris",
+              "en": "In English, we have a very natural phrase for this: work is on my mind.",
+              "zh": "在英文裡有個非常自然的說法：work is on my mind（工作一直在我心頭）。",
+              "start": 31.84,
+              "end": 42.48
+            },
+            {
+              "speaker": "Cory",
+              "en": "When something is on your mind, you keep thinking about it. You cannot stop. You can also ask a friend: What's on your mind? That means: what are you thinking about?",
+              "zh": "當某件事 on your mind，代表你一直想著它停不下來。你也可以關心朋友問：What's on your mind? 意思是你在想什麼？",
+              "start": 42.48,
+              "end": 58.12
+            },
+            {
+              "speaker": "Oris",
+              "en": "Ugh, I'm so tired today. Work was on my mind all night. I have a big meeting tomorrow and I feel nervous.",
+              "zh": "唉，我今天好累，昨晚工作整晚都在腦海裡打轉。明天有大會議，我好緊張。",
+              "start": 58.12,
+              "end": 127.64
+            },
+            {
+              "speaker": "Cory",
+              "en": "I'm sorry to hear that. That makes sense, but you are well prepared. You will do great. Small English, big meaning!",
+              "zh": "聽到這真難過。這很正常，但你準備得很充分，你會表現得很棒的。簡單的英文，就能傳達滿滿的關心！",
+              "start": 127.64,
+              "end": 127.84
+            }
+          ]
+        },
+        {
+          "title": "Part 2：Lie Awake 與 Sunday Scaries（05:12 - 07:19）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/03_Part2_Lie_Awake_與_Sunday_Scaries.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Next phrase, this one is very common: lie awake. When you lie awake, you are in bed, but you are not sleeping. I lay awake for two hours last night.",
+              "zh": "下一個非常實用的片語是 lie awake（躺著睡不著）。過去式是 lay awake，例如我昨晚躺著清醒了兩個小時。",
+              "start": 0.84,
+              "end": 21.1
+            },
+            {
+              "speaker": "Cory",
+              "en": "A little grammar note: the past of lie is lay. Yesterday I lay awake thinking about work. Do you ever lie awake at night?",
+              "zh": "小文法提醒：lie 的過去式是 lay。昨天我躺著睡不著想著工作。你晚上也會這樣嗎？",
+              "start": 21.1,
+              "end": 28.52
+            },
+            {
+              "speaker": "Oris",
+              "en": "Yes, especially on Sunday night. You think: tomorrow is Monday, work starts again.",
+              "zh": "會啊，特別是星期天晚上，想到明天星期一又要上班。",
+              "start": 28.52,
+              "end": 29.18
+            },
+            {
+              "speaker": "Cory",
+              "en": "There's a special name for that feeling: the Sunday scaries. It means you feel worried or nervous on Sunday night because the work week is coming.",
+              "zh": "這種感覺有個專屬名字：the Sunday scaries（週日夜晚焦慮症），指週日晚上一想到新的一週要開始就感到緊張。",
+              "start": 29.18,
+              "end": 29.38
+            },
+            {
+              "speaker": "Oris",
+              "en": "Yeah, I lay awake until 2 o'clock. I had the Sunday scaries. I kept thinking about Monday.",
+              "zh": "對呀，我醒到兩點，得了週日焦慮症，一直想著星期一。",
+              "start": 29.18,
+              "end": 32.08
+            },
+            {
+              "speaker": "Cory",
+              "en": "Many people lie awake at night. Caring is good, but sleep is important too.",
+              "zh": "很多人晚上都會睡不著。在乎工作是好事，但睡眠也同樣重要。",
+              "start": 32.08,
+              "end": 126.17
+            }
+          ]
+        },
+        {
+          "title": "Part 3：為何夜晚容易放大煩惱（07:19 - 09:26）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/04_Part3_為何夜晚容易放大煩惱.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Why do we think about work at night? Why is it so much stronger at night?",
+              "zh": "為什麼我們晚上會想工作？為什麼夜晚的焦慮感特別強烈？",
+              "start": 2.7,
+              "end": 11.64
+            },
+            {
+              "speaker": "Oris",
+              "en": "During the day we are busy. At night it is quiet, it is dark, nothing else is happening, so the worries come out—like little worry animals.",
+              "zh": "白天我們很忙碌；到了夜晚安靜又黑暗，沒有其他干擾，擔憂就像小動物一樣跑出來了。",
+              "start": 11.64,
+              "end": 36.12
+            },
+            {
+              "speaker": "Cory",
+              "en": "And at night we are tired. When we are tired, small problems feel big. We have a phrase for that: blow things out of proportion.",
+              "zh": "而且晚上我們累了，小問題會被看成大怪物。英文叫做 blow things out of proportion（小題大作、把事情過度放大）。",
+              "start": 36.12,
+              "end": 69.62
+            },
+            {
+              "speaker": "Oris",
+              "en": "Don't blow it out of proportion. It's just a small mistake. Another way is: Don't make a big deal out of it.",
+              "zh": "別小題大作，這只是小失誤。也可以說 Don't make a big deal out of it（別大驚小怪）。",
+              "start": 69.62,
+              "end": 101.16
+            },
+            {
+              "speaker": "Cory",
+              "en": "Here is a small tip: ask yourself, Will this matter next week? Most of the time the answer is no, and that can help you relax.",
+              "zh": "分享一個小技巧：問自己「這件事下週還重要嗎？」多半答案是否定的，這能幫你放鬆下來。",
+              "start": 101.16,
+              "end": 127.73
+            }
+          ]
+        },
+        {
+          "title": "Part 4：Switch Off 與 Unplug 下班關機（09:26 - 11:36）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/05_Part4_Switch_Off_與_Unplug_下班關機.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Number two, a phrase many workers use: switch off. Like a light switch, you turn the light off, and your brain should do the same. I can't switch off after work.",
+              "zh": "第二個上班族常用片語是 switch off（下班關機）。就像關掉電燈開關一樣，大腦也該休息，但我下班後常常關不掉。",
+              "start": 1.58,
+              "end": 32.44
+            },
+            {
+              "speaker": "Cory",
+              "en": "It's hard to switch off when you work from home. So here is a useful sentence: I need to switch off my work brain.",
+              "zh": "在家工作時特別難下班。你可以說：我需要關掉我的「工作大腦」。",
+              "start": 32.44,
+              "end": 60.22
+            },
+            {
+              "speaker": "Oris",
+              "en": "Related phrase: unplug. You unplug from work, like you take the plug out of the wall. I unplug on weekends—no emails, no calls.",
+              "zh": "相關的片語是 unplug（拔掉插頭／徹底斷線）。我週末都會徹底離線，不收信也不接電話。",
+              "start": 60.22,
+              "end": 96.66
+            },
+            {
+              "speaker": "Cory",
+              "en": "My laptop is in my bedroom. I see it and I think about work. Maybe you can move it to another room and unplug after 6 o'clock.",
+              "zh": "我的筆電放在臥室，看到就會想到工作。也許你可以把它搬到別的房間，六點後徹底離線。",
+              "start": 96.66,
+              "end": 130.07
+            }
+          ]
+        },
+        {
+          "title": "Part 5：Overthinking 過度思考與自我寬容（11:36 - 13:50）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/06_Part5_Overthinking_過度思考與自我寬容.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Now let's talk about another common night problem: overthinking. The same thought goes around and around, like a hamster on a wheel.",
+              "zh": "接著聊聊另一個常見困擾：overthinking（過度思考），同一個念頭一直繞圈圈，就像滾輪上的倉鼠。",
+              "start": 0.0,
+              "end": 39.72
+            },
+            {
+              "speaker": "Oris",
+              "en": "Last night I remembered a small email. In bed I thought: maybe I forgot the attached file? My boss will be angry, I will lose my job! In the morning I checked—everything was fine.",
+              "zh": "昨晚我想起一封信，躺在床上擔心是不是忘了夾帶檔案，甚至想到會丟掉工作！早上一看，檔案好端端地在裡面。",
+              "start": 39.72,
+              "end": 51.24
+            },
+            {
+              "speaker": "Cory",
+              "en": "This is called worrying about nothing, or: I worried for no reason. It was all in my head.",
+              "zh": "這就叫庸人自擾，或者說：I worried for no reason（我白擔心一場），一切都是我自己腦補出來的（It was all in my head）。",
+              "start": 51.24,
+              "end": 133.01
+            },
+            {
+              "speaker": "Oris",
+              "en": "And a kind phrase you can say to yourself quietly in bed: I'm doing my best. That is enough.",
+              "zh": "在床上可以溫柔地對自己說一句：我已經盡力了，這樣就夠了。",
+              "start": 133.01,
+              "end": 133.21
+            }
+          ]
+        },
+        {
+          "title": "Part 6：Brain Dump 睡前清空大腦與暫停（13:50 - 16:25）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/07_Part6_Brain_Dump_睡前清空大腦與暫停.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Let's go to a very practical idea you can do tonight.",
+              "zh": "我們來介紹一個今晚就能立刻實踐的實用方法。",
+              "start": 0.89,
+              "end": 6.45
+            },
+            {
+              "speaker": "Cory",
+              "en": "The first idea is a brain dump. You take everything from your head and put it on paper—all your thoughts, worries, and tasks.",
+              "zh": "第一個方法是 brain dump（清空大腦）：把腦子裡所有的念頭、擔憂和待辦事項全部倒出來寫在紙上。",
+              "start": 6.45,
+              "end": 16.49
+            },
+            {
+              "speaker": "Oris",
+              "en": "You close the notebook and say: Okay, it is safe on paper. I will deal with it tomorrow. Tomorrow is another day.",
+              "zh": "合上筆記本告訴自己：好了，它們安全地記在紙上了，我明天再處理（deal with it tomorrow）。明天又是新的一天。",
+              "start": 16.49,
+              "end": 155.27
+            },
+            {
+              "speaker": "Cory",
+              "en": "And here's another one: Let's put it on pause. I will put my work thoughts on pause until the morning. Work can wait until tomorrow.",
+              "zh": "還有一句很棒的話：先按下暫停鍵（put it on pause）。我把工作思緒先暫停到明早，工作可以等到明天再說。",
+              "start": 155.27,
+              "end": 155.47
+            },
+            {
+              "speaker": "Oris",
+              "en": "I tried a brain dump last night. My mind felt lighter, and it only takes 5 minutes!",
+              "zh": "我昨晚試了清空大腦，腦袋覺得輕盈多了，而且只要五分鐘！",
+              "start": 155.47,
+              "end": 155.67
+            }
+          ]
+        },
+        {
+          "title": "Part 7：Wind Down 與 Bedtime Routine（16:25 - 18:50）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/08_Part7_Wind_Down_與_Bedtime_Routine.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "What do we call the time when you slowly relax and get ready for sleep?",
+              "zh": "睡前慢慢放鬆、準備入睡的這段時間英文怎麼說？",
+              "start": 4.1,
+              "end": 8.76
+            },
+            {
+              "speaker": "Oris",
+              "en": "We say wind down. When you wind down, you slowly become calm and relaxed. I wind down with a cup of tea.",
+              "zh": "我們說 wind down。像是慢慢放鬆下來，例如我會泡一杯茶讓自己靜下來。",
+              "start": 8.76,
+              "end": 45.26
+            },
+            {
+              "speaker": "Cory",
+              "en": "Here are more ideas: take a warm shower, read a few pages of a book, stretch your body. And we can have a bedtime routine—something you do in the same order every day.",
+              "zh": "也可以洗個熱水澡、看幾頁書或伸展身體。我們還可以建立「睡前固定儀式」（bedtime routine），每天照同樣順序做。",
+              "start": 45.26,
+              "end": 58.66
+            },
+            {
+              "speaker": "Oris",
+              "en": "First I turn off my phone at 10 o'clock. Then I take a warm shower. After that, I read for 15 minutes. Start small—maybe just turn off your phone.",
+              "zh": "我會先在十點關掉手機，接著洗熱水澡，然後看十五分鐘的書。從小步驟開始，也許先從關手機做起就好。",
+              "start": 58.66,
+              "end": 144.46
+            }
+          ]
+        },
+        {
+          "title": "Part 8：Set Boundaries 設定界線與下班（18:50 - 21:26）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/09_Part8_Set_Boundaries_設定界線與下班.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Oh yes, the phone—it is not a good friend at night. Many people feel: I'm always on call, ready to answer work messages at any time.",
+              "zh": "沒錯，手機在晚上真的不是好朋友。很多人覺得自己好像隨時都在待命（always on call）。",
+              "start": 4.82,
+              "end": 44.36
+            },
+            {
+              "speaker": "Oris",
+              "en": "Here is a very important phrase: set boundaries. A boundary is a line that says what is okay and what is not okay. I don't answer emails after 7 p.m.",
+              "zh": "這時需要一個很重要的詞：set boundaries（設定界線）。例如我晚上七點後不回工作信件。",
+              "start": 44.36,
+              "end": 69.78
+            },
+            {
+              "speaker": "Cory",
+              "en": "You can say politely: I'm sorry, I'm not available after 6. I'll check it first thing tomorrow.",
+              "zh": "你可以禮貌地說：抱歉我六點後不在線，我明天一早第一件事（first thing tomorrow）會檢查。",
+              "start": 69.78,
+              "end": 94.12
+            },
+            {
+              "speaker": "Oris",
+              "en": "Another useful phrase: I'm off the clock. Or clock out at 5 o'clock. Not only your body, your mind also needs to clock out.",
+              "zh": "也可以說 I'm off the clock（我下班了），或是五點準時打卡下班（clock out）。不只是身體，你的大腦也需要打卡下班。",
+              "start": 94.12,
+              "end": 157.14
+            }
+          ]
+        },
+        {
+          "title": "Part 9：Listen Again 跟讀複習（21:26 - 22:51）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/10_Part9_Listen_Again_跟讀複習.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Let's do a listen again moment. Saying and hearing something again and again—repetition is how new English becomes natural.",
+              "zh": "我們來做「再聽一遍」跟讀練習。反覆聆聽與開口說（repetition）能讓新學的英文變得自然。",
+              "start": 3.48,
+              "end": 29.24
+            },
+            {
+              "speaker": "Oris",
+              "en": "Work is on my mind. I lay awake last night. I can't switch off. I'm overthinking again. It was all in my head.",
+              "zh": "工作在我心頭。昨晚我躺著睡不著。我沒辦法下班關機。我又過度思考了。這一切都是我腦補的。",
+              "start": 29.24,
+              "end": 39.44
+            },
+            {
+              "speaker": "Cory",
+              "en": "I will deal with it tomorrow. I need to wind down. I'm off the clock. I set boundaries. I'm doing my best. That is enough.",
+              "zh": "我明天再處理。我需要放鬆一下。我下班了。我設定了界線。我已經盡力了，這樣就夠了。",
+              "start": 39.44,
+              "end": 84.6
+            }
+          ]
+        },
+        {
+          "title": "Part 10：Vent 與 Burnout 情緒出口與休息（22:51 - 26:37）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/11_Part10_Vent_與_Burnout_情緒出口與休息.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "What about talking to co-workers about this? There is a phrase: vent. When you vent, you share your frustration out loud so you can feel lighter.",
+              "zh": "找同事聊聊如何？有個動詞叫 vent（吐苦水），把沮喪說出來讓心情變輕鬆。",
+              "start": 3.96,
+              "end": 37.28
+            },
+            {
+              "speaker": "Cory",
+              "en": "Can I vent to you about work? — Sure, I'm all ears! There's also get something off your chest, which means you finally say something that was bothering you.",
+              "zh": "我可以跟你抱怨一下工作嗎？— 當然，我洗耳恭聽（I'm all ears）！也可以說 get something off your chest（一吐為快）。",
+              "start": 37.28,
+              "end": 69.38
+            },
+            {
+              "speaker": "Oris",
+              "en": "First vent, then make a plan. Also watch out for a bigger feeling: burnout—when you work too much and feel completely empty and drained.",
+              "zh": "先吐苦水，接著擬定計畫。另外也要留意更嚴重的狀態：burnout（身心俱疲／過勞），感到能量被完全掏空（drained）。",
+              "start": 69.38,
+              "end": 80.08
+            },
+            {
+              "speaker": "Cory",
+              "en": "We can take a break, or take a day off. Remember: rest is not lazy, rest is smart.",
+              "zh": "我們可以休息一下（take a break），或請一天假（take a day off）。記住：休息不是懶惰，休息是聰明的選擇。",
+              "start": 80.08,
+              "end": 226.26
+            }
+          ]
+        },
+        {
+          "title": "Part 11：睡前五步驟計畫（26:37 - 28:16）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/12_Part11_睡前五步驟計畫.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Let's give listeners a very simple five-step night plan.",
+              "zh": "我們給聽眾一個非常簡單的睡前五步驟計畫。",
+              "start": 1.48,
+              "end": 13.02
+            },
+            {
+              "speaker": "Cory",
+              "en": "Step one: write it down—the brain dump. Step two: put it on pause—I will deal with it tomorrow. Step three: wind down—take a warm shower and drink tea.",
+              "zh": "第一步：寫下來（清空大腦）。第二步：按下暫停鍵，明天再處理。第三步：慢慢放鬆，洗熱水澡喝杯茶。",
+              "start": 13.02,
+              "end": 30.72
+            },
+            {
+              "speaker": "Oris",
+              "en": "Step four: breathe slowly. Breathe in for 4 seconds, hold for 2 seconds, breathe out for 6 seconds. Step five: be kind to yourself—I'm doing my best, that is enough.",
+              "zh": "第四步：慢呼吸（吸氣四秒、憋氣兩秒、吐氣六秒）。第五步：善待自己，告訴自己「我已盡力，這樣就夠了」。",
+              "start": 30.72,
+              "end": 98.99
+            }
+          ]
+        },
+        {
+          "title": "Part 12：Word Tour 單字片語總複習（28:16 - 30:54）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/13_Part12_Word_Tour_單字片語總複習.mp3",
+          "lines": [
+            {
+              "speaker": "Cory",
+              "en": "Now let's do our Word Tour—slow down and say the key words again with simple examples.",
+              "zh": "現在進入 Word Tour 單元，放慢速度再複習一次今天的關鍵字詞與例句。",
+              "start": 0.0,
+              "end": 16.5
+            },
+            {
+              "speaker": "Oris",
+              "en": "First, on my mind. My new job is on my mind. Next, lie awake. I lay awake for an hour last night. Next, switch off. I can't switch off after work.",
+              "zh": "第一個：on my mind。第二個：lie awake。第三個：switch off。",
+              "start": 16.5,
+              "end": 57.9
+            },
+            {
+              "speaker": "Cory",
+              "en": "Next, overthink. Please don't overthink it, it's okay. Next, wind down. I wind down with a book. Next, brain dump. A brain dump helps me feel calm.",
+              "zh": "接著：overthink（別過度思考）、wind down（看書放鬆）、brain dump（清空大腦）。",
+              "start": 57.9,
+              "end": 82.06
+            },
+            {
+              "speaker": "Oris",
+              "en": "Next, deal with. She dealt with the problem quickly. Next, boundaries. Good boundaries help me rest. Next, off the clock. Sorry, I'm off the clock.",
+              "zh": "接著：deal with（處理）、boundaries（界線）、off the clock（下班了）。",
+              "start": 82.06,
+              "end": 120.62
+            },
+            {
+              "speaker": "Cory",
+              "en": "Next, vent. I vented to my friend and felt better. Next, drained. I feel drained after work. And last, take a break. You look tired, you need to take a break.",
+              "zh": "最後：vent（吐苦水）、drained（精疲力竭）、take a break（休息一下）。",
+              "start": 120.62,
+              "end": 157.33
+            }
+          ]
+        },
+        {
+          "title": "Outro：暖心鼓勵與結語（30:54 - 36:19）",
+          "audio_file": "語音/EDP_第03課_Thinking_About_Work_at_Night/14_Outro_暖心鼓勵與結語.mp3",
+          "lines": [
+            {
+              "speaker": "Oris",
+              "en": "Before we finish: sometimes thinking about work at night means we care about doing a good job. But we also deserve peace and rest, because you will be stronger tomorrow.",
+              "zh": "結束前想說：晚上想工作有時代表我們很在乎把事情做好，但我們也值得平靜與休息，因為休息後明天會更強壯。",
+              "start": 0.0,
+              "end": 38.36
+            },
+            {
+              "speaker": "Cory",
+              "en": "If you are learning English, you might also worry about your English at night. You are doing better than you think. Every small step counts.",
+              "zh": "如果你正在學英文、晚上也會為英文擔憂，請相信你比自己想的還要進步，每一小步都算數。",
+              "start": 38.36,
+              "end": 47.54
+            },
+            {
+              "speaker": "Oris",
+              "en": "Today's community question: What do you do to wind down at night? Tell us in the comments!",
+              "zh": "今天的社群提問：你晚上都做什麼來放鬆入睡？歡迎在留言區用英文告訴我們！",
+              "start": 47.54,
+              "end": 325.466
+            },
+            {
+              "speaker": "Cory",
+              "en": "Until next time, switch off, rest well, and be very kind to yourself. Bye-bye, take care!",
+              "zh": "下次見，關掉工作、好好休息，並溫柔對待自己。掰掰，保重！",
+              "start": 325.466,
+              "end": 325.666
             }
           ]
         }
